@@ -306,5 +306,60 @@
    "question": 4.3381
   },
   "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "nanoedge2": {
+  "utmos": 4.4306,
+  "sentences": {
+   "short": 4.2415,
+   "medium": 4.4514,
+   "long": 4.5072,
+   "numbers": 4.5048,
+   "question": 4.448
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "inflectmini": {
+  "utmos": 4.4612,
+  "sentences": {
+   "short": 4.257,
+   "medium": 4.5162,
+   "long": 4.528,
+   "numbers": 4.5264,
+   "question": 4.4785
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "kaletiny": {
+  "utmos": 4.4909,
+  "sentences": {
+   "short": 4.4845,
+   "medium": 4.5109,
+   "long": 4.4958,
+   "numbers": 4.4881,
+   "question": 4.4751
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "pawp": {
+  "utmos": 2.5963,
+  "sentences": {
+   "short": 2.2207,
+   "medium": 2.7271,
+   "long": 2.5041,
+   "numbers": 2.7063,
+   "question": 2.8231
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "mithi": {
+  "utmos": 3.9205,
+  "sentences": {
+   "short": 4.1841,
+   "medium": 4.0367,
+   "long": 3.371,
+   "numbers": 4.0348,
+   "question": 3.9761
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
  }
 }

@@ -698,5 +698,130 @@
     "wer": 0.0
    }
   }
+ },
+ "nanoedge2": {
+  "wer": 0.016260162601626018,
+  "sentences": {
+   "short": {
+    "hyp": "Hi, I'm ready when you are.",
+    "wer": 0.0
+   },
+   "medium": {
+    "hyp": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
+    "wer": 0.0
+   },
+   "long": {
+    "hyp": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
+    "wer": 0.0
+   },
+   "numbers": {
+    "hyp": "Your appointment is on March 14th at 3.45 p.m., and the total cost is $1,280.50, including 19% VAT.",
+    "wer": 0.1
+   },
+   "question": {
+    "hyp": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
+    "wer": 0.0
+   }
+  }
+ },
+ "inflectmini": {
+  "wer": 0.0,
+  "sentences": {
+   "short": {
+    "hyp": "Hi, I'm ready when you are.",
+    "wer": 0.0
+   },
+   "medium": {
+    "hyp": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
+    "wer": 0.0
+   },
+   "long": {
+    "hyp": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
+    "wer": 0.0
+   },
+   "numbers": {
+    "hyp": "Your appointment is on March 14th at 3, 45 p.m., and the total cost is $1,280.50, including 19% VAT.",
+    "wer": 0.0
+   },
+   "question": {
+    "hyp": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
+    "wer": 0.0
+   }
+  }
+ },
+ "kaletiny": {
+  "wer": 0.016260162601626018,
+  "sentences": {
+   "short": {
+    "hyp": "Hi, I'm ready when you are.",
+    "wer": 0.0
+   },
+   "medium": {
+    "hyp": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
+    "wer": 0.0
+   },
+   "long": {
+    "hyp": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
+    "wer": 0.0
+   },
+   "numbers": {
+    "hyp": "Your appointment is on March 14th at 3.45 p.m., and the total cost is $1,280.50, including 19% VAT.",
+    "wer": 0.1
+   },
+   "question": {
+    "hyp": "Do you want me to book the table for eight people? Or should I wait until you check with your friends?",
+    "wer": 0.0
+   }
+  }
+ },
+ "pawp": {
+  "wer": 0.024390243902439025,
+  "sentences": {
+   "short": {
+    "hyp": "Hi, I'm ready when you are.",
+    "wer": 0.0
+   },
+   "medium": {
+    "hyp": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
+    "wer": 0.0
+   },
+   "long": {
+    "hyp": "Before we start the review let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
+    "wer": 0.0
+   },
+   "numbers": {
+    "hyp": "Your appointment is on March 14 at 3.45 p.m., and the total cost is $1,280.50, including 19% VAT.",
+    "wer": 0.15
+   },
+   "question": {
+    "hyp": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
+    "wer": 0.0
+   }
+  }
+ },
+ "mithi": {
+  "wer": 0.056910569105691054,
+  "sentences": {
+   "short": {
+    "hyp": "Hi, I'm ready when you are.",
+    "wer": 0.0
+   },
+   "medium": {
+    "hyp": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
+    "wer": 0.0
+   },
+   "long": {
+    "hyp": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week because the new speech model still needs more testing on slower devices. After that, we will collect feedback from Burley users and decide which features stay in the final version.",
+    "wer": 0.01818181818181818
+   },
+   "numbers": {
+    "hyp": "Your appointment is on 14th March at 3.45 pm and the total cost is $1,280.50 including 19% VAT.",
+    "wer": 0.3
+   },
+   "question": {
+    "hyp": "Do you want me to book the table for eight people or should I wait until you check with your friends?",
+    "wer": 0.0
+   }
+  }
  }
 }
