@@ -361,5 +361,16 @@
    "question": 3.9761
   },
   "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "kokoroturbo": {
+  "utmos": 4.4739,
+  "sentences": {
+   "short": 4.3298,
+   "medium": 4.5052,
+   "long": 4.522,
+   "numbers": 4.5413,
+   "question": 4.471
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
  }
 }
