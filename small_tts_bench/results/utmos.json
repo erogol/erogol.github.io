@@ -372,5 +372,16 @@
    "question": 4.471
   },
   "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "wilga": {
+  "utmos": 4.2075,
+  "sentences": {
+   "short": 4.3252,
+   "medium": 4.3504,
+   "long": 4.3261,
+   "numbers": 4.3059,
+   "question": 3.73
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
  }
 }
