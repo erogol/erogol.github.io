@@ -2,18 +2,23 @@ const API_URL = "https://api.openai.com/v1/chat/completions";
 const WEBLLM_CDN = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm";
 
 const DEFAULT_PROVIDER = "local";
-const DEFAULT_LOCAL_MODEL = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const DEFAULT_LOCAL_MODEL = "Qwen3.5-2B-q4f16_1-MLC";
 const DEFAULT_MAX_TOKENS = 200;
 const DEFAULT_API_TIMEOUT = 20000;
 
 const LOCAL_MODELS = [
-    { id: "Llama-3.2-1B-Instruct-q4f16_1-MLC", label: "Llama 3.2 1B Instruct (~0.9 GB, fastest)" },
-    { id: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC", label: "Qwen 2.5 1.5B Instruct (~1.6 GB)" },
-    { id: "gemma-2-2b-it-q4f16_1-MLC", label: "Gemma 2 2B Instruct (~1.9 GB)" },
-    { id: "Llama-3.2-3B-Instruct-q4f16_1-MLC", label: "Llama 3.2 3B Instruct (~2.3 GB)" },
-    { id: "Qwen2.5-3B-Instruct-q4f16_1-MLC", label: "Qwen 2.5 3B Instruct (~2.5 GB)" },
-    { id: "Phi-3.5-mini-instruct-q4f16_1-MLC", label: "Phi-3.5 Mini Instruct (~3.7 GB)" },
+    { id: "gemma3-1b-it-q4f16_1-MLC", label: "Gemma 3 1B Instruct (~0.7 GB, fastest)", thinking: false },
+    { id: "LFM2.5-1.2B-Instruct-q4f16_1-MLC", label: "LFM 2.5 1.2B Instruct (~1.0 GB, fast)", thinking: false },
+    { id: "Qwen3.5-2B-q4f16_1-MLC", label: "Qwen 3.5 2B (~2.2 GB, default)", thinking: true },
+    { id: "Ministral-3-3B-Instruct-2512-BF16-q4f16_1-MLC", label: "Ministral 3 3B Instruct (~2.9 GB, prose)", thinking: false },
+    { id: "gemma-4-E2B-it-q4f16_1-MLC", label: "Gemma 4 E2B Instruct (~3.4 GB)", thinking: false },
+    { id: "Qwen3.5-4B-q4f16_1-MLC", label: "Qwen 3.5 4B (~3.9 GB, high quality)", thinking: true },
+    { id: "Qwen3.5-9B-q4f16_1-MLC", label: "Qwen 3.5 9B (~6.4 GB, best quality)", thinking: true },
 ];
+
+function findLocalModel(id) {
+    return LOCAL_MODELS.find((m) => m.id === id) || null;
+}
 
 var AI_PROVIDER = localStorage.getItem("AI_PROVIDER") || DEFAULT_PROVIDER;
 var LOCAL_MODEL = localStorage.getItem("LOCAL_MODEL") || DEFAULT_LOCAL_MODEL;
@@ -37,7 +42,7 @@ function set_api_settings() {
         localStorage.setItem("AI_PROVIDER", AI_PROVIDER);
     }
 
-    if (isEmptyStored(LOCAL_MODEL)) {
+    if (isEmptyStored(LOCAL_MODEL) || !findLocalModel(LOCAL_MODEL)) {
         LOCAL_MODEL = DEFAULT_LOCAL_MODEL;
         localStorage.setItem("LOCAL_MODEL", LOCAL_MODEL);
     }
@@ -55,7 +60,8 @@ function set_api_settings() {
 
 function get_api_settings() {
     AI_PROVIDER = localStorage.getItem("AI_PROVIDER") || DEFAULT_PROVIDER;
-    LOCAL_MODEL = localStorage.getItem("LOCAL_MODEL") || DEFAULT_LOCAL_MODEL;
+    const storedModel = localStorage.getItem("LOCAL_MODEL");
+    LOCAL_MODEL = findLocalModel(storedModel) ? storedModel : DEFAULT_LOCAL_MODEL;
     API_KEY = localStorage.getItem("API_KEY");
     if (isEmptyStored(API_KEY)) {
         API_KEY = "";
@@ -206,21 +212,30 @@ async function preloadLocalModel() {
     return ensureLocalEngine(settings.LOCAL_MODEL);
 }
 
+function stripThinkingTags(text) {
+    return String(text || "").replace(/<think>[\s\S]*?<\/think>\s*/g, "").trim();
+}
+
 async function run_local(instruction, input, settings) {
     const engine = await ensureLocalEngine(settings.LOCAL_MODEL);
     notifyModelStatus(`Generating with ${settings.LOCAL_MODEL}...`, null);
-    const reply = await engine.chat.completions.create({
+    const modelMeta = findLocalModel(settings.LOCAL_MODEL);
+    const request = {
         messages: [
             { role: "system", content: instruction },
             { role: "user", content: input },
         ],
         max_tokens: settings.MAX_TOKENS,
         temperature: 0.7,
-    });
+    };
+    if (modelMeta && modelMeta.thinking) {
+        request.extra_body = { enable_thinking: false };
+    }
+    const reply = await engine.chat.completions.create(request);
     if (!reply || !reply.choices || !reply.choices.length || !reply.choices[0].message) {
         throw new Error("Local model returned an empty response.");
     }
-    return reply.choices[0].message.content.trim();
+    return stripThinkingTags(reply.choices[0].message.content);
 }
 
 async function run_openai_api(instruction, input, settings) {
