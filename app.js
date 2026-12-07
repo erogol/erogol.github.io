@@ -1,155 +1,328 @@
 const API_URL = "https://api.openai.com/v1/chat/completions";
+const WEBLLM_CDN = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm";
+
+const DEFAULT_PROVIDER = "local";
+const DEFAULT_LOCAL_MODEL = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+const DEFAULT_MAX_TOKENS = 200;
+const DEFAULT_API_TIMEOUT = 20000;
+
+const LOCAL_MODELS = [
+    { id: "Llama-3.2-1B-Instruct-q4f16_1-MLC", label: "Llama 3.2 1B Instruct (~0.9 GB, fastest)" },
+    { id: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC", label: "Qwen 2.5 1.5B Instruct (~1.6 GB)" },
+    { id: "gemma-2-2b-it-q4f16_1-MLC", label: "Gemma 2 2B Instruct (~1.9 GB)" },
+    { id: "Llama-3.2-3B-Instruct-q4f16_1-MLC", label: "Llama 3.2 3B Instruct (~2.3 GB)" },
+    { id: "Qwen2.5-3B-Instruct-q4f16_1-MLC", label: "Qwen 2.5 3B Instruct (~2.5 GB)" },
+    { id: "Phi-3.5-mini-instruct-q4f16_1-MLC", label: "Phi-3.5 Mini Instruct (~3.7 GB)" },
+];
+
+var AI_PROVIDER = localStorage.getItem("AI_PROVIDER") || DEFAULT_PROVIDER;
+var LOCAL_MODEL = localStorage.getItem("LOCAL_MODEL") || DEFAULT_LOCAL_MODEL;
 var API_KEY = localStorage.getItem("API_KEY");
 var MAX_TOKENS = localStorage.getItem("MAX_TOKENS");
-var API_TIMEOUT = 20000; // 20 seconds
+var API_TIMEOUT = localStorage.getItem("API_TIMEOUT");
 var SHOW_HELP_ON_START = localStorage.getItem("SHOW_HELP_ON_START");
 
+let localEngine = null;
+let loadedModelId = null;
+let localWorker = null;
+let engineLoadPromise = null;
+
+function isEmptyStored(val) {
+    return val === null || val === undefined || val === "" || val === "null" || val === "undefined";
+}
+
 function set_api_settings() {
-    if (API_KEY === "null" || API_KEY === null || API_KEY === "") {
-        API_KEY = prompt("Enter your OpenAI API key to use 🤖.")
-        localStorage.setItem("API_KEY", API_KEY);
+    if (isEmptyStored(AI_PROVIDER)) {
+        AI_PROVIDER = DEFAULT_PROVIDER;
+        localStorage.setItem("AI_PROVIDER", AI_PROVIDER);
     }
 
-    if (MAX_TOKENS === "null" || MAX_TOKENS === null || MAX_TOKENS === "") {
-        MAX_TOKENS = 200
+    if (isEmptyStored(LOCAL_MODEL)) {
+        LOCAL_MODEL = DEFAULT_LOCAL_MODEL;
+        localStorage.setItem("LOCAL_MODEL", LOCAL_MODEL);
+    }
+
+    if (isEmptyStored(MAX_TOKENS) || isNaN(parseInt(MAX_TOKENS, 10))) {
+        MAX_TOKENS = DEFAULT_MAX_TOKENS;
         localStorage.setItem("MAX_TOKENS", MAX_TOKENS);
     }
 
-    if (API_TIMEOUT === "null" || API_TIMEOUT === null || API_TIMEOUT === "") {
-        API_TIMEOUT = 20000
+    if (isEmptyStored(API_TIMEOUT) || isNaN(parseInt(API_TIMEOUT, 10))) {
+        API_TIMEOUT = DEFAULT_API_TIMEOUT;
         localStorage.setItem("API_TIMEOUT", API_TIMEOUT);
     }
 }
 
 function get_api_settings() {
+    AI_PROVIDER = localStorage.getItem("AI_PROVIDER") || DEFAULT_PROVIDER;
+    LOCAL_MODEL = localStorage.getItem("LOCAL_MODEL") || DEFAULT_LOCAL_MODEL;
     API_KEY = localStorage.getItem("API_KEY");
-    MAX_TOKENS = localStorage.getItem("MAX_TOKENS");
-    API_TIMEOUT = localStorage.getItem("API_TIMEOUT");
+    if (isEmptyStored(API_KEY)) {
+        API_KEY = "";
+    }
+    const parsedTokens = parseInt(localStorage.getItem("MAX_TOKENS"), 10);
+    MAX_TOKENS = isNaN(parsedTokens) || parsedTokens <= 0 ? DEFAULT_MAX_TOKENS : parsedTokens;
+    const parsedTimeout = parseInt(localStorage.getItem("API_TIMEOUT"), 10);
+    API_TIMEOUT = isNaN(parsedTimeout) || parsedTimeout <= 0 ? DEFAULT_API_TIMEOUT : parsedTimeout;
     SHOW_HELP_ON_START = localStorage.getItem("SHOW_HELP_ON_START");
-    console.log("API_KEY: " + API_KEY);
-    console.log("MAX_TOKENS: " + MAX_TOKENS);
-    console.log("API_TIMEOUT: " + API_TIMEOUT);
-    return { "API_KEY": API_KEY, "MAX_TOKENS": MAX_TOKENS, "API_TIMEOUT": API_TIMEOUT };
+    return {
+        AI_PROVIDER: AI_PROVIDER,
+        LOCAL_MODEL: LOCAL_MODEL,
+        API_KEY: API_KEY,
+        MAX_TOKENS: MAX_TOKENS,
+        API_TIMEOUT: API_TIMEOUT,
+    };
 }
 
-const instruction1 = `You are a writing assistant. You need to complete the following text and only return the part you add. Follow the rules below.
+function notifyModelStatus(text, progress) {
+    if (typeof window.onModelStatus === "function") {
+        window.onModelStatus({ text: text, progress: progress });
+    }
+}
+
+function getInstruction(kind, maxTokens) {
+    switch (kind) {
+        case "autocomplete":
+            return `You are a writing assistant. You need to complete the following text and only return the part you add. Follow the rules below.
 - Keep any markdown formatting syntax in the text.
 - Do not change the meaning of the text.
 - Do not plagiarize the text.
 - Be fluent and natural sounding.
 - Be brief and concise.
-- Do not go over one paragraph with ${MAX_TOKENS} words.
+- Do not go over one paragraph with ${maxTokens} words.
 - Only return the part you add`;
-
-const instruction2 = `You are an AI writing assistant.  You are expected to improve the writing of the given text and follow these rules.
+        case "fluent":
+            return `You are an AI writing assistant. You are expected to improve the writing of the given text and follow these rules.
 - Keep the markdown formatting of the input text in the output text.
 - Do not change the meaning of the text.
 - Do not plagiarize the text.
-- Keep the parahrase as the same length as the input text as much as possible.
+- Keep the paraphrase as the same length as the input text as much as possible.
 - Be fluent and natural sounding.
-- Be brief and concise.
-`;
-
-const instruction3 = `You are an AI writing assistant. You are expected to paraphrase the given text and follow these rules.
+- Be brief and concise.`;
+        case "paraphrase":
+            return `You are an AI writing assistant. You are expected to paraphrase the given text and follow these rules.
 - Keep the markdown formatting of the input text in the output text.
 - Do not change the meaning of the text.
 - Do not plagiarize the text.
-- Keep the parahrase as the same length as the input text as much as possible.
+- Keep the paraphrase as the same length as the input text as much as possible.
 - Be fluent and natural sounding.`;
-
-const instruction4 = `You are an AI writing assistant. You are expected to correct the spelling of the given text and follow these rules.
+        case "spelling":
+            return `You are an AI writing assistant. You are expected to correct the spelling of the given text and follow these rules.
 - Keep the markdown formatting of the input text in the output text.
 - Do not change the meaning of the text.
 - Do not plagiarize the text.
-- Keep the parahrase as the same length as the input text as much as possible.
+- Keep the paraphrase as the same length as the input text as much as possible.
 - Be fluent and natural sounding.`;
-
-const custom_prompt_instruction = `You are an AI writing assistant, and you are instructed to follow the user's instructions provided in the text, which are separated by a new line and a dash (--). Additionally, you must adhere to the following rules:
+        case "custom":
+            return `You are an AI writing assistant, and you are instructed to follow the user's instructions provided in the text, which are separated by a new line and a dash (--). Additionally, you must adhere to the following rules:
 - Retain any markdown formatting syntax in the text.
 - Preserve the original meaning of the text.
 - Avoid plagiarism by generating original content.
 - Maintain a fluent and natural-sounding writing style.
-- Be brief and concise, not exceeding one paragraph or ${MAX_TOKENS} words.
-- Only provide the portion of text that you add or modify.
-`;
-
-const custom_prompt_with_input_instruction = `You are an AI writing assistant. You follow the instruction and use the input text to perform the task. The instruction and the prompt are seperated by a new line and dash (--). Also follow the rules below.
+- Be brief and concise, not exceeding one paragraph or ${maxTokens} words.
+- Only provide the portion of text that you add or modify.`;
+        case "custom_with_input":
+            return `You are an AI writing assistant. You follow the instruction and use the input text to perform the task. The instruction and the prompt are separated by a new line and dash (--). Also follow the rules below.
 - Keep any markdown formatting syntax in the text.
 - Do not change the meaning of the text.
 - Do not plagiarize the text.
 - Be fluent and natural sounding.
 - Be brief and concise.
-- Do not go over one paragraph with ${MAX_TOKENS} words.
-- Only return the part you add
-`;
+- Do not go over one paragraph with ${maxTokens} words.
+- Only return the part you add`;
+        default:
+            return "";
+    }
+}
 
+async function resetLocalEngine() {
+    if (localEngine && typeof localEngine.unload === "function") {
+        try {
+            await localEngine.unload();
+        } catch (err) {
+            console.warn("Error unloading local engine:", err);
+        }
+    }
+    if (localWorker) {
+        localWorker.terminate();
+        localWorker = null;
+    }
+    localEngine = null;
+    loadedModelId = null;
+    engineLoadPromise = null;
+}
 
-async function run_openai(instruction, input) {
+async function ensureLocalEngine(modelId) {
+    if (!("gpu" in navigator)) {
+        throw new Error(
+            "WebGPU is not available in this browser. Use a WebGPU-enabled browser (Chrome, Edge, Safari, or Firefox) or switch AI Engine to OpenAI API in Settings."
+        );
+    }
+
+    if (localEngine && loadedModelId === modelId) {
+        return localEngine;
+    }
+
+    if (engineLoadPromise) {
+        return engineLoadPromise;
+    }
+
+    engineLoadPromise = (async () => {
+        try {
+            if (localEngine && loadedModelId !== modelId) {
+                notifyModelStatus(`Switching model to ${modelId}...`, 0);
+                await localEngine.reload(modelId);
+                loadedModelId = modelId;
+                notifyModelStatus(`Model ready: ${modelId}`, 1);
+                return localEngine;
+            }
+
+            notifyModelStatus(`Loading WebLLM runtime...`, 0);
+            const webllm = await import(WEBLLM_CDN);
+
+            localWorker = new Worker("./meai-worker.js", { type: "module" });
+            localEngine = await webllm.CreateWebWorkerMLCEngine(localWorker, modelId, {
+                initProgressCallback: (report) => {
+                    const pct = typeof report.progress === "number" ? report.progress : null;
+                    notifyModelStatus(report.text || `Loading ${modelId}...`, pct);
+                },
+            });
+            loadedModelId = modelId;
+            notifyModelStatus(`Model ready: ${modelId}`, 1);
+            return localEngine;
+        } catch (err) {
+            await resetLocalEngine();
+            throw err;
+        } finally {
+            engineLoadPromise = null;
+        }
+    })();
+
+    return engineLoadPromise;
+}
+
+async function preloadLocalModel() {
+    const settings = get_api_settings();
+    return ensureLocalEngine(settings.LOCAL_MODEL);
+}
+
+async function run_local(instruction, input, settings) {
+    const engine = await ensureLocalEngine(settings.LOCAL_MODEL);
+    notifyModelStatus(`Generating with ${settings.LOCAL_MODEL}...`, null);
+    const reply = await engine.chat.completions.create({
+        messages: [
+            { role: "system", content: instruction },
+            { role: "user", content: input },
+        ],
+        max_tokens: settings.MAX_TOKENS,
+        temperature: 0.7,
+    });
+    if (!reply || !reply.choices || !reply.choices.length || !reply.choices[0].message) {
+        throw new Error("Local model returned an empty response.");
+    }
+    return reply.choices[0].message.content.trim();
+}
+
+async function run_openai_api(instruction, input, settings) {
+    let apiKey = settings.API_KEY;
+    if (isEmptyStored(apiKey)) {
+        apiKey = prompt("Enter your OpenAI API key to use OpenAI mode.");
+        if (isEmptyStored(apiKey)) {
+            throw new Error("OpenAI API key is required in OpenAI mode.");
+        }
+        localStorage.setItem("API_KEY", apiKey);
+        API_KEY = apiKey;
+    }
+
+    notifyModelStatus("Calling OpenAI API...", null);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, settings.API_TIMEOUT);
+
     try {
-        set_api_settings();
-        let api_settings = get_api_settings();
-        console.log("Run OpenAI...")
-        console.log("Instruction: " + instruction);
-        console.log("Input: " + input);
-        // Create a new AbortController instance
-        const controller = new AbortController();
-        // Set a timeout of 10 seconds
-        const timeout = setTimeout(() => {
-            controller.abort();
-            console.log("Request timed out.");
-        }, api_settings["API_TIMEOUT"]);
-        // Fetch the response from the OpenAI API with the signal from AbortController
         const response = await fetch(API_URL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${api_settings["API_KEY"]}`,
+                Authorization: `Bearer ${apiKey}`,
             },
             body: JSON.stringify({
                 model: "gpt-4",
-                messages: [{ "role": "system", "content": instruction }, { role: "user", content: input }],
-                max_tokens: parseInt(api_settings["MAX_TOKENS"]),
+                messages: [
+                    { role: "system", content: instruction },
+                    { role: "user", content: input },
+                ],
+                max_tokens: settings.MAX_TOKENS,
             }),
             signal: controller.signal,
         });
-        // Clear the timeout
         clearTimeout(timeout);
-        console.log(response);
+
         const data = await response.json();
-        console.log(data.choices[0].message.content);
+        if (!response.ok) {
+            const msg = (data && data.error && data.error.message) || `HTTP ${response.status}`;
+            throw new Error(`OpenAI API error: ${msg}`);
+        }
+        if (!data || !data.choices || !data.choices.length || !data.choices[0].message) {
+            throw new Error("OpenAI API returned an empty response.");
+        }
         return data.choices[0].message.content;
     } catch (error) {
-        console.error("Error:", error);
+        clearTimeout(timeout);
+        throw error;
+    }
+}
+
+async function run_ai(instruction, input) {
+    try {
+        set_api_settings();
+        const settings = get_api_settings();
+        if (settings.AI_PROVIDER === "openai") {
+            return await run_openai_api(instruction, input, settings);
+        }
+        return await run_local(instruction, input, settings);
+    } catch (error) {
+        console.error("ME_AI error:", error);
+        const message = error && error.message ? error.message : String(error);
+        notifyModelStatus(`Error: ${message}`, null);
+        alert(`ME_AI Error: ${message}`);
+        return null;
     }
 }
 
 async function auto_complete(input) {
-    return await run_openai(instruction1, input);
+    const settings = get_api_settings();
+    return await run_ai(getInstruction("autocomplete", settings.MAX_TOKENS), input);
 }
 
 async function make_fluent(input) {
-    return await run_openai(instruction2, input);
+    const settings = get_api_settings();
+    return await run_ai(getInstruction("fluent", settings.MAX_TOKENS), input);
 }
 
-function paraphrase(input) {
-    return run_openai(instruction3, input);
+async function paraphrase(input) {
+    const settings = get_api_settings();
+    return await run_ai(getInstruction("paraphrase", settings.MAX_TOKENS), input);
 }
 
-function correctSpelling(input) {
-    return run_openai(instruction4, input);
+async function correctSpelling(input) {
+    const settings = get_api_settings();
+    return await run_ai(getInstruction("spelling", settings.MAX_TOKENS), input);
 }
 
-function userInstruction(instruction, input) {
-    if (input == "" || input == null) {
-        instruction = "\n--\n" + instruction;
-        return run_openai(custom_prompt_instruction, instruction);
+async function userInstruction(instruction, input) {
+    const settings = get_api_settings();
+    if (input === "" || input === null || input === undefined) {
+        return await run_ai(getInstruction("custom", settings.MAX_TOKENS), "\n--\n" + instruction);
     }
-    instruction = "\n--\n" + instruction + "\n--\n" + input;
-    return run_openai(custom_prompt_with_input_instruction, instruction);
+    return await run_ai(
+        getInstruction("custom_with_input", settings.MAX_TOKENS),
+        "\n--\n" + instruction + "\n--\n" + input
+    );
 }
 
 document.addEventListener("DOMContentLoaded", function () {
     set_api_settings();
     get_api_settings();
-    console.log("API_KEY: " + API_KEY);
 });

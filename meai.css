@@ -149,8 +149,6 @@ body {
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.7);
-    /* Light gray */
-    /* Semi-transparent white */
     display: none;
     align-items: center;
     justify-content: center;
@@ -158,9 +156,36 @@ body {
     /* Place it above other elements */
 }
 
+.loading-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background-color: #212529;
+    border: 1px solid #495057;
+    border-radius: 10px;
+    padding: 20px 28px;
+    max-width: 420px;
+    width: 85%;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.loading-status-text {
+    color: #d4d4d4;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.loading-progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #343a40;
+}
+
 .text-area-loading-spinner {
-    border: 3px solid rgba(0, 0, 0, 0.1);
-    border-left-color: #212529;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-left-color: #f8f9fa;
     /* Spinner color */
     animation: spin 1s linear infinite;
     width: 40px;

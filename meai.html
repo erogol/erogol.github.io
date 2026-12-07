@@ -122,7 +122,15 @@ def greet(name):
                 </ul>
             </div>
             <div class="text-area-overlay" id="loadingOverlay">
-                <div class="text-area-loading-spinner"></div>
+                <div class="loading-box">
+                    <div class="text-area-loading-spinner"></div>
+                    <div id="loadingStatusText" class="loading-status-text">Working...</div>
+                    <div id="loadingProgressWrap" class="progress loading-progress-wrap" style="display: none;">
+                        <div id="loadingProgressBar" class="progress-bar progress-bar-striped progress-bar-animated"
+                            role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0"
+                            aria-valuemax="100">0%</div>
+                    </div>
+                </div>
             </div>
             <!-- FILEPATH: /Users/erengolge/Projects/erogol.github.io/meai.html -->
 
@@ -134,27 +142,46 @@ def greet(name):
                 </div>
                 <div class="card-body">
                     <div class="mb-3">
-                        <label for="apiKeyInput" class="form-label">OpenAI API Key</label>
-                        <div class="input-group">
-                            <input type="text" class="form-control" id="apiKeyInput"
-                                placeholder="Enter your API key here">
+                        <label for="providerSelect" class="form-label">AI Engine</label>
+                        <select class="form-select bg-dark text-light border-secondary" id="providerSelect">
+                            <option value="local">Local Browser Model (WebGPU, private)</option>
+                            <option value="openai">OpenAI API</option>
+                        </select>
+                    </div>
+                    <div id="localModelSettings">
+                        <div class="mb-3">
+                            <label for="localModelSelect" class="form-label">Local Model</label>
+                            <select class="form-select bg-dark text-light border-secondary" id="localModelSelect"></select>
+                        </div>
+                        <div class="mb-3 d-flex align-items-center gap-2">
+                            <button class="btn btn-outline-info btn-sm" type="button" id="preloadModelBtn">Load Model Now</button>
+                            <span id="modelStatusText" class="small text-secondary">Loads on first AI action (cached in browser).</span>
+                        </div>
+                    </div>
+                    <div id="openaiSettings" style="display: none;">
+                        <div class="mb-3">
+                            <label for="apiKeyInput" class="form-label">OpenAI API Key</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control bg-dark text-light border-secondary" id="apiKeyInput"
+                                    placeholder="Enter your API key here">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="apiTimeoutInput" class="form-label"
+                                title="Seconds to timeout hanging API call.">Request Timeout (seconds)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control bg-dark text-light border-secondary" id="apiTimeoutInput"
+                                    title="Seconds to timeout hanging API call." placeholder="Enter secs to timeout here.">
+                            </div>
                         </div>
                     </div>
                     <div class="mb-3">
                         <label for="maxTokensInput" class="form-label"
-                            title="Maximum number of tokens that can be returned by the API.">Max Tokens</label>
+                            title="Maximum number of tokens that can be returned by the model.">Max Tokens</label>
                         <div class="input-group">
-                            <input type="number" class="form-control" id="maxTokensInput"
-                                title="Maximum number of tokens that can be returned by the API."
+                            <input type="number" class="form-control bg-dark text-light border-secondary" id="maxTokensInput"
+                                title="Maximum number of tokens that can be returned by the model."
                                 placeholder="Enter the max number of tokens here">
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="apiTimeoutInput" class="form-label"
-                            title="Seconds to timeout hanging API call.">Request Timeout</label>
-                        <div class="input-group">
-                            <input type="number" class="form-control" id="apiTimeoutInput"
-                                title="Seconds to timeout hanging API call." placeholder="Enter secs to timeout here.">
                         </div>
                     </div>
                     <!-- single save button -->
@@ -213,10 +240,11 @@ def greet(name):
 
                     <h1>Notes</h1>
                     <ul>
-                        <li>ME-AI does not retain any of your data including your API key.</li>
-                        <li>ME_AI requires you to enter an OpenAI API key to use the AI functions.</li>
-                        <li>🤖 is a fully local. There is no server in the background.</li>
-                        <li>If no text selected, 🤖 will try to update the last paragraph.</li>
+                        <li>ME-AI runs a local language model directly in your browser using WebGPU. No API key is needed by default.</li>
+                        <li>The first AI request downloads the selected model and caches it in your browser for future visits.</li>
+                        <li>You can switch models or optionally use an OpenAI API key in Settings (gear icon).</li>
+                        <li>ME-AI does not retain any of your data on a server. There is no server in the background.</li>
+                        <li>If no text is selected, 🤖 will try to update the last paragraph.</li>
                         <li>The editor automatically saves the current content to local storage every minute,
                             allowing
                             you to conveniently resume your work later.</li>
@@ -337,22 +365,20 @@ def greet(name):
             var helpAction = function (editor) {
                 // Show a help dialog
                 helpWindow.style.display = "block";
-                document.getElementById("doNotShowAgainCheckbox").checked = localStorage.getItem("doNotShowAgain");
-                helpWindowCloseBtn = document.createElement("div");
+                document.getElementById("doNotShowAgainCheckbox").checked = localStorage.getItem("doNotShowAgain") === "true";
             };
 
             var resetApiKeyAction = function (editor) {
-                // Show a confirmation dialog before deleting the text from local storage
-                var confirmed = confirm("❗ This will reset your API key. Are you sure?");
+                var confirmed = confirm("❗ This will reset your OpenAI API key. Are you sure?");
 
                 if (confirmed) {
-                    // Delete the text from local storage
-                    console.log("Deleting API key from local storage");
                     localStorage.removeItem("API_KEY");
-                    API_KEY = null;
+                    API_KEY = "";
+                    var keyInput = document.getElementById("apiKeyInput");
+                    if (keyInput) {
+                        keyInput.value = "";
+                    }
                 }
-
-                set_api_key();
             };
 
             // Open the settings window
@@ -460,7 +486,6 @@ def greet(name):
             helpWindowCloseBtn.addEventListener("click", function () {
                 helpWindow.style.display = "none";
                 localStorage.setItem("doNotShowAgain", document.getElementById("doNotShowAgainCheckbox").checked);
-                helpWindow.removeChild(helpWindowCloseBtn);
             });
 
             // Show the help window at start
@@ -1012,52 +1037,97 @@ def greet(name):
             // *************** SETTINGS WINDOW ***************
             // ***********************************************
 
-            // Populate settings fields with values from local storage
-            let API_KEY = localStorage.getItem('API_KEY') || null;
-            let MAX_TOKENS = localStorage.getItem('MAX_TOKENS') || 100;
-            let API_TIMEOUT = localStorage.getItem('API_TIMEOUT') * 1000 || 60000;
+            var providerSelect = document.getElementById("providerSelect");
+            var localModelSelect = document.getElementById("localModelSelect");
+            var localModelSettings = document.getElementById("localModelSettings");
+            var openaiSettings = document.getElementById("openaiSettings");
+            var preloadModelBtn = document.getElementById("preloadModelBtn");
+            var modelStatusText = document.getElementById("modelStatusText");
+            var loadingStatusText = document.getElementById("loadingStatusText");
+            var loadingProgressWrap = document.getElementById("loadingProgressWrap");
+            var loadingProgressBar = document.getElementById("loadingProgressBar");
 
-            document.getElementById("apiKeyInput").value = "";
-            if (API_KEY) {
-                // Load API Key
-                if (API_KEY != null && API_KEY != undefined && API_KEY != "" && API_KEY != "null") {
-                    console.log(API_KEY);
-                    document.getElementById("apiKeyInput").value = API_KEY;
+            // Populate local model options from app.js
+            if (Array.isArray(LOCAL_MODELS)) {
+                LOCAL_MODELS.forEach(function (m) {
+                    var opt = document.createElement("option");
+                    opt.value = m.id;
+                    opt.textContent = m.label;
+                    localModelSelect.appendChild(opt);
+                });
+            }
+
+            function syncProviderVisibility() {
+                var isLocal = providerSelect.value === "local";
+                localModelSettings.style.display = isLocal ? "block" : "none";
+                openaiSettings.style.display = isLocal ? "none" : "block";
+            }
+
+            providerSelect.addEventListener("change", syncProviderVisibility);
+
+            window.onModelStatus = function (status) {
+                if (!status) return;
+                if (status.text) {
+                    loadingStatusText.textContent = status.text;
+                    modelStatusText.textContent = status.text;
                 }
-                console.log(document.getElementById("apiKeyInput").value == "null")
-            }
-            if (MAX_TOKENS) {
-                // Load Max Tokens
-                document.getElementById("maxTokensInput").value = MAX_TOKENS;
-            }
-            if (API_TIMEOUT) {
-                // Load API Timeout
-                document.getElementById("apiTimeoutInput").value = API_TIMEOUT / 1000;
-            }
+                if (typeof status.progress === "number" && !isNaN(status.progress)) {
+                    var pct = Math.max(0, Math.min(100, Math.round(status.progress * 100)));
+                    loadingProgressWrap.style.display = "flex";
+                    loadingProgressBar.style.width = pct + "%";
+                    loadingProgressBar.setAttribute("aria-valuenow", String(pct));
+                    loadingProgressBar.textContent = pct + "%";
+                } else {
+                    loadingProgressWrap.style.display = "none";
+                }
+            };
+
+            // Populate settings fields with values from local storage
+            var currentSettings = get_api_settings();
+            providerSelect.value = currentSettings.AI_PROVIDER;
+            localModelSelect.value = currentSettings.LOCAL_MODEL;
+            document.getElementById("apiKeyInput").value = currentSettings.API_KEY || "";
+            document.getElementById("maxTokensInput").value = currentSettings.MAX_TOKENS;
+            document.getElementById("apiTimeoutInput").value = Math.round(currentSettings.API_TIMEOUT / 1000);
+            syncProviderVisibility();
+
+            preloadModelBtn.addEventListener("click", async function () {
+                localStorage.setItem("AI_PROVIDER", providerSelect.value);
+                localStorage.setItem("LOCAL_MODEL", localModelSelect.value);
+                preloadModelBtn.disabled = true;
+                showLoadingOverlay();
+                try {
+                    await preloadLocalModel();
+                } catch (err) {
+                    var msg = err && err.message ? err.message : String(err);
+                    modelStatusText.textContent = "Error: " + msg;
+                    alert("ME_AI Error: " + msg);
+                } finally {
+                    hideLoadingOverlay();
+                    preloadModelBtn.disabled = false;
+                }
+            });
 
             document.getElementById("saveSettingsBtn").addEventListener("click", function () {
-                // Get values from input fields.
+                var provider = providerSelect.value;
+                var localModel = localModelSelect.value;
                 var apiKey = document.getElementById("apiKeyInput").value;
-                var maxTokens = document.getElementById("maxTokensInput").value;
-                var apiTimeout = document.getElementById("apiTimeoutInput").value * 1000;
+                var maxTokens = parseInt(document.getElementById("maxTokensInput").value, 10) || 200;
+                var apiTimeoutSecs = parseInt(document.getElementById("apiTimeoutInput").value, 10) || 20;
 
-                // Save values to local storage.
+                localStorage.setItem("AI_PROVIDER", provider);
+                localStorage.setItem("LOCAL_MODEL", localModel);
                 localStorage.setItem("API_KEY", apiKey);
-                localStorage.setItem("MAX_TOKENS", maxTokens);
-                localStorage.setItem("API_TIMEOUT", apiTimeout);
+                localStorage.setItem("MAX_TOKENS", String(maxTokens));
+                localStorage.setItem("API_TIMEOUT", String(apiTimeoutSecs * 1000));
+                get_api_settings();
 
-                // Show a success message.
                 showSavedIndicator();
             });
 
             function showSavedIndicator() {
-                // Get the save button.
                 var saveButton = document.getElementById("saveSettingsBtn");
-
-                // Change the text to indicate that the settings have been saved.
                 saveButton.textContent = "Settings Saved!";
-
-                // Change it back after few seconds.
                 setTimeout(function () {
                     saveButton.textContent = "Save All Settings";
                 }, 3000);
