@@ -7,7 +7,7 @@ lang: en-US
 timezone:  Europe/Berlin
 repo: https://github.com/erogol/erogol.github.io # site repo [optional]
 data-theme: dark # default theme "dark" | "light"
-giscus: # comments through GitHub Discussions, loaded on click
+giscus: # comments through GitHub Discussions, comment field shown by default
   repo: erogol/erogol.github.io
   repo-id: R_kgDOH_smOQ
   category: Announcements
