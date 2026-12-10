@@ -793,3 +793,23 @@ $link-color: var(--link-color);
     
   }
 }
+
+.comments {
+	margin-top: 2rem;
+}
+
+.comments-load {
+	font: inherit;
+	color: var(--link-color);
+	background: none;
+	border: 1px solid var(--link-color);
+	border-radius: 5px;
+	padding: 0.4rem 1rem;
+	cursor: pointer;
+}
+
+.comments-note {
+	margin-top: 0.5rem;
+	font-size: 0.85rem;
+	opacity: 0.7;
+}

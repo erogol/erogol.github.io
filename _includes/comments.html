@@ -1,0 +1,47 @@
+{% if site.giscus.repo %}
+<div class="comments" id="comments">
+  <button type="button" class="comments-load" id="comments-load">Show comments</button>
+  <p class="comments-note" id="comments-note">Comments use GitHub Discussions through giscus. They load from giscus.app and GitHub only after you click.</p>
+  <div class="giscus"></div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('comments');
+    var btn = document.getElementById('comments-load');
+    var note = document.getElementById('comments-note');
+    function giscusTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'transparent_dark';
+    }
+    function load() {
+      if (box.getAttribute('data-loaded')) { return; }
+      box.setAttribute('data-loaded', '1');
+      btn.remove();
+      note.remove();
+      var s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.setAttribute('data-repo', {{ site.giscus.repo | jsonify }});
+      s.setAttribute('data-repo-id', {{ site.giscus.repo-id | jsonify }});
+      s.setAttribute('data-category', {{ site.giscus.category | jsonify }});
+      s.setAttribute('data-category-id', {{ site.giscus.category-id | jsonify }});
+      s.setAttribute('data-mapping', 'pathname');
+      s.setAttribute('data-strict', '1');
+      s.setAttribute('data-reactions-enabled', '1');
+      s.setAttribute('data-emit-metadata', '0');
+      s.setAttribute('data-input-position', 'bottom');
+      s.setAttribute('data-theme', giscusTheme());
+      s.setAttribute('data-lang', 'en');
+      s.setAttribute('crossorigin', 'anonymous');
+      s.async = true;
+      box.appendChild(s);
+      new MutationObserver(function () {
+        var f = box.querySelector('iframe.giscus-frame');
+        if (f) { f.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app'); }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    btn.addEventListener('click', load);
+    if (location.search.indexOf('giscus=') !== -1 || localStorage.getItem('giscus-session')) {
+      document.addEventListener('DOMContentLoaded', load);
+    }
+  })();
+</script>
+{% endif %}
