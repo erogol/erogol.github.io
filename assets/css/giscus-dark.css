@@ -1,0 +1,33 @@
+---
+layout: null
+---
+/* erogol.com giscus theme (dark). Base: giscus transparent_dark. */
+@import url("https://giscus.app/themes/transparent_dark.css");
+@import url("https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap");
+
+main {
+  --blog-text: #eaeaea;
+  --blog-link: rgb(255, 89, 125);
+  --blog-accent: #c4bbf0;
+  --blog-field: rgb(36, 38, 42);
+
+  --color-fg-default: var(--blog-text);
+  --color-fg-muted: #8f8f99;
+  --color-accent-fg: var(--blog-link);
+  --color-border-default: #3a3d46;
+  --color-border-muted: #24262a;
+  --color-canvas-default: transparent;
+  --color-canvas-subtle: transparent;
+  --color-canvas-inset: transparent;
+  --color-btn-primary-text: var(--blog-link);
+  --color-btn-primary-bg: transparent;
+  --color-btn-primary-border: var(--blog-link);
+  --color-btn-primary-hover-bg: rgba(255, 89, 125, 0.12);
+  --color-btn-primary-hover-border: var(--blog-link);
+  --color-btn-primary-selected-bg: rgba(255, 89, 125, 0.2);
+  --color-btn-primary-disabled-text: rgba(255, 89, 125, 0.5);
+  --color-btn-primary-disabled-bg: transparent;
+  --color-btn-primary-disabled-border: rgba(255, 89, 125, 0.5);
+}
+
+{% include giscus-theme.css %}

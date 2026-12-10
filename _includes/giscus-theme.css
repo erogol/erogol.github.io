@@ -1,0 +1,116 @@
+/* Shared giscus rules for erogol.com. The theme files set the --blog-* colors.
+   giscus utility classes use "#__next .x" selectors, so each rule here starts with #__next. */
+html, body, main, button, input, textarea, .btn {
+  font-family: Play, monospace;
+}
+#__next main {
+  color: var(--blog-text);
+  font-size: 15px;
+}
+#__next .gsc-main {
+  gap: 1rem;
+}
+
+/* Reactions: one quiet line, left aligned. */
+#__next .gsc-reactions {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+#__next .gsc-reactions > div {
+  flex: 0 0 auto;
+  margin-top: 0;
+  justify-content: flex-start;
+}
+#__next .gsc-reactions-count {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-fg-muted);
+  text-align: left;
+}
+#__next .gsc-comments-count {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Editor: one framed field, tabs on the left edge. */
+#__next .gsc-comment-box:not(.gsc-comment-box-is-reply) {
+  border: 0;
+  border-radius: 0;
+}
+#__next .gsc-comment-box-tabs {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+#__next .gsc-comment-box-tabs > div:first-child {
+  margin: 0;
+  margin-inline: 0;
+}
+#__next .gsc-comment-box-tabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0 1.25rem 0 0;
+  margin-inline: 0 1.25rem;
+  padding: 0.25rem 0;
+  padding-inline: 0;
+  font-size: 0.9rem;
+}
+#__next .gsc-comment-box-tabs button.color-text-primary {
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+#__next .gsc-comment-box-md-toolbar {
+  margin: 0;
+  margin-inline: 0;
+}
+#__next .gsc-comment-box-md-toolbar .gsc-toolbar-item {
+  padding-inline-end: 0;
+}
+#__next .gsc-comment-box-main {
+  margin: 0.5rem 0 0;
+}
+#__next .gsc-comment-box-write {
+  background: var(--blog-field);
+  border: 1px solid var(--color-border-default);
+  border-radius: 3px;
+}
+#__next .gsc-comment-box-write:focus-within {
+  border-color: var(--blog-link);
+  box-shadow: none;
+}
+#__next .gsc-comment-box-textarea,
+#__next .gsc-comment-box-textarea-extras {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+#__next .gsc-comment-box-textarea {
+  min-height: 96px;
+  resize: none;
+  padding: 0.7rem 0.8rem;
+  font-size: 15px;
+  line-height: 1.6;
+}
+#__next .gsc-comment-box-textarea::placeholder {
+  color: var(--color-fg-muted);
+  opacity: 1;
+}
+#__next .gsc-comment-box-textarea:focus,
+#__next .form-control:focus {
+  box-shadow: none;
+}
+#__next .gsc-comment-box-bottom {
+  margin: 0.75rem 0 0;
+}
+#__next .gsc-comment-box-buttons .btn {
+  margin-inline-start: 0;
+}
+#__next .btn {
+  border-radius: 3px;
+  font-size: 0.9rem;
+}
+#__next .btn-primary {
+  font-weight: 700;
+}
