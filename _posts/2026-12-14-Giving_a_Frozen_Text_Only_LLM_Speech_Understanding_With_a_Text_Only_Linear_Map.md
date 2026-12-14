@@ -1,11 +1,11 @@
 ---
 layout: post
 title: "Giving a frozen text-only LLM speech understanding with a text-only linear map"
-description: "One text-only linear matrix maps frozen Qwen3-ASR-0.6B audio states into frozen Qwen3-1.7B, Llama-3.2-1B, and SmolLM2-1.7B, hitting 80% to 86.7% spoken QA, and a 3.7-second CPU solve swaps WavLM into Qwen3-ASR at 6.77% WER."
+description: "One text-only linear matrix maps frozen Qwen3-ASR-0.6B audio states into frozen Qwen3-1.7B, Llama-3.2-1B, and SmolLM2-1.7B, hitting 73.3% to 86.7% spoken QA, and a 3.7-second CPU solve swaps WavLM into Qwen3-ASR at 6.77% WER."
 tags: machine-learning speech llm audio representation-learning
 ---
 
-*One text-only linear matrix maps frozen Qwen3-ASR-0.6B audio states into frozen Qwen3-1.7B, Llama-3.2-1B, and SmolLM2-1.7B, hitting 80% to 86.7% spoken QA.*
+*One text-only linear matrix maps frozen Qwen3-ASR-0.6B audio states into frozen Qwen3-1.7B, Llama-3.2-1B, and SmolLM2-1.7B, hitting 73.3% to 86.7% spoken QA.*
 
 ![Speech into a frozen text-only LLM via Layer-6 linear map](/assets/images/audio-llm-ridge/layer6_ridge_hero.png)
 *Layer-6 linear transfer from frozen Qwen3-ASR-0.6B into frozen text-only Qwen3-1.7B using one text-only Ridge matrix.*
@@ -71,7 +71,7 @@ I evaluated on 15 hand-written factual comprehension questions over 15 unseen-sp
 - **Layer 18 (10 layers left)** reached 5/15 (33.3%) on Qwen3-0.6B and 4/15 (26.7%) on Qwen3-1.7B.
 - **Layers 21 and 24** dropped to 1/15 or 2/15 on both models.
 
-On the same 15 clips, reading ground-truth text scores 15/15 on both Qwen3 models. Feeding Qwen3-ASR-0.6B's predicted transcripts (3.12% WER) into frozen Qwen3-1.7B scores **14/15 (93.3%)** raw (13/15 strict, where the single normalized miss replied "colors" instead of "color") and **15/15 (100.0%)** lowercased (14/15 strict). Swapping in an unrelated audio clip scores 0/15 (0.6B) and 2/15 (1.7B). On a clip asking "What color were his feet and beak?" ("red"), frozen Qwen3-1.7B replies "red". On a clip asking "What did he lack compared to owls, hawks, and eagles?" ("claws"), it replies "he had no rending claws". Listen to all 15 audio clips and unedited model replies on the [Spoken QA samples page](/audio-llm-ridge/spoken-qa-samples.html).
+On the same 15 clips, reading ground-truth text scores 15/15 on both Qwen3 models. Feeding Qwen3-ASR-0.6B's predicted transcripts (3.12% WER) into frozen Qwen3-1.7B scores **14/15 (93.3%)** raw (13/15 strict, where the single normalized miss replied "colors" instead of "color") and **15/15 (100.0%)** lowercased (14/15 strict). Swapping in an unrelated audio clip scores 0/15 (0.6B) and 2/15 (1.7B). On a clip asking "What color were his feet and beak?" ("red"), frozen Qwen3-1.7B replies "red". On a clip asking "What did he lack compared to owls, hawks, and eagles?" ("claws"), it replies "he had no rending claws". Listen to all 15 audio clips and the Layer-14 comparison replies (9/15 Ridge vs. 7/15 TransLatent and 2-hop WavLM) on the [Layer-14 Spoken QA samples page](/audio-llm-ridge/spoken-qa-samples.html), or hear Layer-6 vs. Layer-14 side-by-side anchors on the [Speech tasks showcase page](/audio-llm-ridge/speech-tasks-showcase.html).
 
 One sanity check separates same-size transfer from cross-size transfer. Because Qwen3-ASR-0.6B was initialized from Qwen3-0.6B (same width 1024), their text states entering Layer 6 still have a mean cosine similarity of 0.931 (norm ratio 0.80x). Copying Qwen3-ASR-0.6B's Layer-6 audio span directly into Qwen3-0.6B with no map (`W = I`) already scores 11/15 (73.3%) at Layer 6 (and 11/15 at Layer 10, 7/15 at Layer 14). At N = 15, a 2-clip gain (11/15 to 13/15) is small. The real test of the text-only Ridge matrix is Qwen3-1.7B (width 2048), where `W = I` does not exist and the 60-document matrix bridges a 2x width jump between two different pretrained models to hit 13/15.
 
@@ -86,10 +86,12 @@ I checked gated google/gemma-3-1b-it and google/gemma-2-2b-it first, and both re
 
 | Receiver LLM | Handoff | Plain Ridge | Ridge+Scale | GT Text | Wrong Audio | ASR Cascade |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen3-0.6B *(28L, d=1024)* | L6 -> L6 | 13/15 (86.7%) | - *(W=I: 11/15)* | 15/15 (100%) | 0/15 (0%) | - |
+| Qwen3-0.6B *(28L, d=1024)* | L6 -> L6 | 13/15 (86.7%) | - | 15/15 (100%) | 0/15 (0%) | - |
 | Qwen3-1.7B *(28L, d=2048)* | L6 -> L6 | **13/15 (86.7%)** | - | 15/15 (100%) | 2/15 (13.3%) | 14/15 raw / 15/15 lower |
 | Llama-3.2-1B-Instruct *(16L, d=2048)* | L6 -> L3 | **12/15 (80.0%)** | 11/15 (73.3%) | 13/15 (86.7%) | 1/15 (6.7%) | - |
 | SmolLM2-1.7B-Instruct *(24L, d=2048)* | L6 -> L8 | **11/15 (73.3%)** | 12/15 (80.0%) | 14/15 (93.3%) | 1/15 (6.7%) | - |
+
+*Note: On same-size Qwen3-0.6B, copying Layer-6 states with no map (`W = I`) scores 11/15 (73.3%).*
 
 On Llama-3.2-1B-Instruct (tiktoken BPE), deeper handoffs scored lower, hitting 9/15 at L10 to L6, 7/15 at L6 to L6, 6/15 at L6 to L8, and 5/15 at L14 to L8. On SmolLM2-1.7B-Instruct (cosmo2 BPE), other depths scored 8/15 (L6 to L5), 10/15 (L10 to L8), 7/15 (L14 to L12), and 6/15 (L6 to L12).
 
@@ -103,8 +105,8 @@ Because the 60 fit documents and 15 test clips both come from LibriSpeech's 19th
 
 Using the same Layer-6 text-only Ridge map, frozen Qwen3-1.7B extracted **21/27 (77.8%)** factual items (passing 7/12 clips completely), against 25/27 (92.6%) on ground-truth text and **0/27 (0%)** on unrelated audio. Three unedited replies illustrate the behavior.
 
-- **Meeting action items.** The clip asks to push the Q4 mobile release to Friday at 3 PM and email the changelog to Marcus before noon. The model outputs "- Update the mobile release to Friday at 3:00 PM" and "- Email the changelog to Marcus before noon."
-- **Support triage.** The clip mentions order 9421, a cracked espresso machine water tank, and a replacement to the office address. The model outputs "Order number: 9421 / Defect: Cracked water tank / Customer wants: A replacement shipped to their office address."
+- **Meeting action items.** The clip asks to push the Q4 mobile release to Friday at 3 PM and email the changelog to Marcus before noon. The model outputs "- Update the mobile release to Friday at 3:00 PM" and "- Email the change log to Marcus before noon."
+- **Support triage.** The clip mentions order 9421, a cracked espresso machine water tank, and a replacement to the office address. The model outputs "Order number: 9421 / Defect: Cracked water tank / Customer wants: A replacement ship to their office address."
 - **Spoken math slip.** The clip says a cafe sold 120 lattes Monday and 95 Tuesday at $5 each. It misheard the sum as 142 lattes, then still multiplied 142 * $5 = $710 inside the frozen LLM.
 
 Listen to all 12 Kokoro-82M clips, Layer-6 vs. Layer-14 human speech anchors, and full outputs on the [Speech tasks showcase page](/audio-llm-ridge/speech-tasks-showcase.html).
@@ -113,7 +115,7 @@ Non-speech acoustics do not transfer. On a 6-clip probe (applause, hall reverb v
 
 ### What failed before Layer 6
 
-Three simpler audio-to-LLM paths failed before Layer 6 worked. First, mapping Whisper frames directly into Qwen3-1.7B's Layer-0 token embedding table reached 15.62% transcription error (when prompting the LLM to repeat the audio) and 10/15 QA only when forced alignment had the ground-truth transcript. Switching to audio-only frame alignment without transcripts tripled WER to 44.79% and cut QA to 5/15. Second, mapping raw Whisper or WavLM features directly into Qwen3 middle layers (L = 4, 8, 12, 16) failed completely (>= 96% WER, 0/15 QA) because large outlier channels in Qwen3 hidden states dominate L2 loss. Third, a 2-hop chain (WavLM to Qwen3-ASR to TransLatent to Qwen3) dropped Layer-14 QA from 7/15 to 5/15 (0.6B) and 4/15 (1.7B). Compare the 1-hop, 2-hop WavLM, and control audio outputs on the [Two-hop samples page](/audio-llm-ridge/two-hop-samples.html).
+Three simpler audio-to-LLM paths failed before Layer 6 worked. First, mapping Whisper frames directly into Qwen3-1.7B's Layer-0 token embedding table reached 15.62% transcription error (when prompting the LLM to repeat the audio) and 10/15 QA only when forced alignment had the ground-truth transcript. Switching to audio-only frame alignment without transcripts tripled WER to 44.79% and cut QA to 5/15. Second, mapping raw Whisper or WavLM features directly into Qwen3 middle layers (L = 4, 8, 12, 16) failed completely (>= 96% WER, 0/15 to 1/15 QA) because large outlier channels in Qwen3 hidden states dominate L2 loss. Third, a 2-hop chain (WavLM to Qwen3-ASR to TransLatent to Qwen3) dropped Layer-14 QA from 7/15 to 5/15 (0.6B) and 4/15 (1.7B). Compare the 1-hop, 2-hop WavLM, and control outputs on the earlier Layer-14 full-prefix continuation test (where full-prefix Ridge produced empty outputs) on the [Two-hop continuation samples page](/audio-llm-ridge/two-hop-samples.html).
 
 ## 2. Replacing an ASR model's audio encoder without training
 
