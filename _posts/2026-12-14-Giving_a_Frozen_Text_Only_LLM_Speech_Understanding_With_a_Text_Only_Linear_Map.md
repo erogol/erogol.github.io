@@ -26,10 +26,17 @@ Last week I tested this across [neural audio codecs](https://erogol.com/2026/12/
 Here I apply the same closed-form linear method to speech and text LLMs across Whisper, WavLM, Mimi, Qwen3-ASR-0.6B, and four frozen text-only LLMs (Qwen3-0.6B, Qwen3-1.7B, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct).
 
 ```python
-h_asr = qwen3_asr.audio_span_at_layer_input(asr_prompt, audio_13hz, layer=6)  # T x 1024 (slice T audio tokens)
-h_llm = h_asr @ W_ridge_text_only                                              # T x 2048 (60 text docs, 0 audio)
-prompt_ids = insert_space_token_ids(question, count=len(h_llm))                # T single-space token IDs (no BPE merge)
-reply = qwen3_1_7b.generate_overwriting_span(prompt_ids, h_llm, layer=6)       # overwrite T span entering Layer 6
+# 1. Slice the T audio-token states (T x 1024) entering Layer 6
+h_asr = qwen3_asr.audio_span_at_layer_input(asr_prompt, audio_13hz, layer=6)
+
+# 2. Map into the frozen LLM space (T x 2048) with a text-only Ridge matrix
+h_llm = h_asr @ W_ridge_text_only
+
+# 3. Insert T single-space token IDs directly (prevents BPE merging)
+prompt_ids = insert_space_token_ids(question, count=len(h_llm))
+
+# 4. Overwrite those T slots entering Layer 6 and generate normally
+reply = qwen3_1_7b.generate_overwriting_span(prompt_ids, h_llm, layer=6)
 ```
 
 ## How this differs from Plato's Key and TransLatent
@@ -77,12 +84,12 @@ I checked gated google/gemma-3-1b-it and google/gemma-2-2b-it first, and both re
 ![Cross-family spoken QA transfer across four frozen LLMs](/assets/images/audio-llm-ridge/cross_family_dumbbell.png)
 *Spoken QA across four frozen LLMs (N = 15 unseen-speaker clips), showing how text-only Ridge bridges the gap from the wrong-audio floor to the ground-truth text ceiling.*
 
-| Receiver LLM | Best Handoff | Plain Ridge | Ridge+Scale | Ground-Truth Text | Wrong Audio | ASR Cascade |
-| - | - | - | - | - | - | - |
-| Qwen3-0.6B (28L, d=1024) | L6 to L6 | 13/15 (86.7%) | n/a (W=I 11/15) | 15/15 (100%) | 0/15 (0%) | n/a |
-| Qwen3-1.7B (28L, d=2048) | L6 to L6 | **13/15 (86.7%)** | n/a | 15/15 (100%) | 2/15 (13.3%) | 14/15 raw / 15/15 lower |
-| Llama-3.2-1B-Instruct (16L, d=2048) | L6 to L3 | **12/15 (80.0%)** | 11/15 (73.3%) | 13/15 (86.7%) | 1/15 (6.7%) | n/a |
-| SmolLM2-1.7B-Instruct (24L, d=2048) | L6 to L8 | **11/15 (73.3%)** | 12/15 (80.0%) | 14/15 (93.3%) | 1/15 (6.7%) | n/a |
+| Receiver LLM | Handoff | Plain Ridge | Ridge+Scale | GT Text | Wrong Audio | ASR Cascade |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-0.6B *(28L, d=1024)* | L6 -> L6 | 13/15 (86.7%) | - *(W=I: 11/15)* | 15/15 (100%) | 0/15 (0%) | - |
+| Qwen3-1.7B *(28L, d=2048)* | L6 -> L6 | **13/15 (86.7%)** | - | 15/15 (100%) | 2/15 (13.3%) | 14/15 raw / 15/15 lower |
+| Llama-3.2-1B-Instruct *(16L, d=2048)* | L6 -> L3 | **12/15 (80.0%)** | 11/15 (73.3%) | 13/15 (86.7%) | 1/15 (6.7%) | - |
+| SmolLM2-1.7B-Instruct *(24L, d=2048)* | L6 -> L8 | **11/15 (73.3%)** | 12/15 (80.0%) | 14/15 (93.3%) | 1/15 (6.7%) | - |
 
 On Llama-3.2-1B-Instruct (tiktoken BPE), deeper handoffs scored lower, hitting 9/15 at L10 to L6, 7/15 at L6 to L6, 6/15 at L6 to L8, and 5/15 at L14 to L8. On SmolLM2-1.7B-Instruct (cosmo2 BPE), other depths scored 8/15 (L6 to L5), 10/15 (L10 to L8), 7/15 (L14 to L12), and 6/15 (L6 to L12).
 

@@ -1,14 +1,15 @@
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight, .highlight .w {
-  color: #71797c;
+  color: var(--main-text-color);
 }
 .highlight .err {
   color: #002b36;
   background-color: #dc322f;
 }
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
-  color: #657b83;
+  color: #8b949e;
+  font-style: italic;
 }
 .highlight .cp {
   color: #b58900;
