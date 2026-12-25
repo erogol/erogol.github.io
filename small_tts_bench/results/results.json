@@ -12775,131 +12775,131 @@
      "OPENBLAS_NUM_THREADS": "1",
      "MKL_NUM_THREADS": "1"
     },
-    "load_s": 0.3557039313018322,
-    "rss_start_mb": 30.453125,
-    "rss_after_load_mb": 207.671875,
-    "peak_rss_mb": 297.41796875,
-    "rtf_overall": 0.2644477112657926,
-    "speed_x": 3.7814658906044167,
-    "ttfa_median_s": 0.16122302412986755,
-    "ttfa_short_s": 0.16122302412986755,
+    "load_s": 0.2797073498368263,
+    "rss_start_mb": 30.46875,
+    "rss_after_load_mb": 207.70703125,
+    "peak_rss_mb": 297.93359375,
+    "rtf_overall": 0.2536931647142293,
+    "speed_x": 3.9417695826627503,
+    "ttfa_median_s": 0.1598198562860489,
+    "ttfa_short_s": 0.1598198562860489,
     "sentences": {
      "short": {
       "text": "Hi, I'm ready when you are.",
-      "ttfa_s": 0.16122302412986755,
-      "total_s": 0.5114041455090046,
+      "ttfa_s": 0.1598198562860489,
+      "total_s": 0.49715738743543625,
       "audio_s": 1.64,
-      "rtf": 0.311831796042076,
+      "rtf": 0.3031447484362416,
       "runs": [
        {
-        "ttfa_s": 0.17350884154438972,
-        "total_s": 0.5267387218773365,
+        "ttfa_s": 0.14255575835704803,
+        "total_s": 0.47931088879704475,
         "audio_s": 1.64
        },
        {
-        "ttfa_s": 0.16025545448064804,
-        "total_s": 0.5114041455090046,
+        "ttfa_s": 0.1615978665649891,
+        "total_s": 0.49715738743543625,
         "audio_s": 1.64
        },
        {
-        "ttfa_s": 0.16122302412986755,
-        "total_s": 0.5008755512535572,
+        "ttfa_s": 0.1598198562860489,
+        "total_s": 0.5068489760160446,
         "audio_s": 1.64
        }
       ]
      },
      "medium": {
       "text": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
-      "ttfa_s": 0.15401900932192802,
-      "total_s": 1.5249497555196285,
+      "ttfa_s": 0.15650757402181625,
+      "total_s": 1.457624938338995,
       "audio_s": 5.8,
-      "rtf": 0.26292237164131527,
+      "rtf": 0.25131464454120606,
       "runs": [
        {
-        "ttfa_s": 0.2560979425907135,
-        "total_s": 1.6517214551568031,
+        "ttfa_s": 0.24399348348379135,
+        "total_s": 1.5207975059747696,
         "audio_s": 5.8
        },
        {
-        "ttfa_s": 0.13458770513534546,
-        "total_s": 1.481915146112442,
+        "ttfa_s": 0.12122831866145134,
+        "total_s": 1.426083568483591,
         "audio_s": 5.8
        },
        {
-        "ttfa_s": 0.15401900932192802,
-        "total_s": 1.5249497555196285,
+        "ttfa_s": 0.15650757402181625,
+        "total_s": 1.457624938338995,
         "audio_s": 5.8
        }
       ]
      },
      "long": {
       "text": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
-      "ttfa_s": 0.2747831679880619,
-      "total_s": 4.968965198844671,
+      "ttfa_s": 0.25008296221494675,
+      "total_s": 4.692966353148222,
       "audio_s": 18.36,
-      "rtf": 0.27064080603729146,
+      "rtf": 0.2556081891692931,
       "runs": [
        {
-        "ttfa_s": 0.4101211726665497,
-        "total_s": 4.968965198844671,
+        "ttfa_s": 0.4064178094267845,
+        "total_s": 4.879598710685968,
         "audio_s": 18.36
        },
        {
-        "ttfa_s": 0.2747831679880619,
-        "total_s": 5.491104852408171,
+        "ttfa_s": 0.25008296221494675,
+        "total_s": 4.5245331376791,
         "audio_s": 18.36
        },
        {
-        "ttfa_s": 0.2675497606396675,
-        "total_s": 4.949293494224548,
+        "ttfa_s": 0.2409573756158352,
+        "total_s": 4.692966353148222,
         "audio_s": 18.36
        }
       ]
      },
      "numbers": {
       "text": "Your appointment is on March 14th at 3:45 p.m., and the total cost is $1,280.50, including 19% VAT.",
-      "ttfa_s": 0.19283151254057884,
-      "total_s": 2.909029085189104,
+      "ttfa_s": 0.1649753637611866,
+      "total_s": 2.7860554307699203,
       "audio_s": 11.64,
-      "rtf": 0.2499165880746653,
+      "rtf": 0.23935184113143645,
       "runs": [
        {
-        "ttfa_s": 0.2746232710778713,
-        "total_s": 2.909029085189104,
+        "ttfa_s": 0.2715820148587227,
+        "total_s": 2.871242929250002,
         "audio_s": 11.64
        },
        {
-        "ttfa_s": 0.18651457130908966,
-        "total_s": 2.749283753335476,
+        "ttfa_s": 0.16137272119522095,
+        "total_s": 2.7548882849514484,
         "audio_s": 11.64
        },
        {
-        "ttfa_s": 0.19283151254057884,
-        "total_s": 2.928096614778042,
+        "ttfa_s": 0.1649753637611866,
+        "total_s": 2.7860554307699203,
         "audio_s": 11.64
        }
       ]
      },
      "question": {
       "text": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
-      "ttfa_s": 0.13600904867053032,
-      "total_s": 1.4357475824654102,
+      "ttfa_s": 0.14445765689015388,
+      "total_s": 1.4547065198421478,
       "audio_s": 5.48,
-      "rtf": 0.2619977340265347,
+      "rtf": 0.26545739413177877,
       "runs": [
        {
-        "ttfa_s": 0.19750860705971718,
-        "total_s": 1.5209237784147263,
+        "ttfa_s": 0.1851470284163952,
+        "total_s": 1.4418298043310642,
         "audio_s": 5.48
        },
        {
-        "ttfa_s": 0.1285405531525612,
-        "total_s": 1.4324452839791775,
+        "ttfa_s": 0.13902807235717773,
+        "total_s": 1.4547065198421478,
         "audio_s": 5.48
        },
        {
-        "ttfa_s": 0.13600904867053032,
-        "total_s": 1.4357475824654102,
+        "ttfa_s": 0.14445765689015388,
+        "total_s": 1.532325591892004,
         "audio_s": 5.48
        }
       ]
@@ -12919,131 +12919,131 @@
      "OPENBLAS_NUM_THREADS": "4",
      "MKL_NUM_THREADS": "4"
     },
-    "load_s": 0.3879046253859997,
-    "rss_start_mb": 30.5703125,
-    "rss_after_load_mb": 207.75390625,
-    "peak_rss_mb": 298.12890625,
-    "rtf_overall": 0.11183804939158143,
-    "speed_x": 8.941500727526769,
-    "ttfa_median_s": 0.05540038272738457,
-    "ttfa_short_s": 0.04956074431538582,
+    "load_s": 0.34988022968173027,
+    "rss_start_mb": 30.56640625,
+    "rss_after_load_mb": 207.7734375,
+    "peak_rss_mb": 298.6640625,
+    "rtf_overall": 0.1040269046994091,
+    "speed_x": 9.612897768029814,
+    "ttfa_median_s": 0.05769968777894974,
+    "ttfa_short_s": 0.057171665132045746,
     "sentences": {
      "short": {
       "text": "Hi, I'm ready when you are.",
-      "ttfa_s": 0.04956074431538582,
-      "total_s": 0.2009870857000351,
+      "ttfa_s": 0.057171665132045746,
+      "total_s": 0.20626815780997276,
       "audio_s": 1.64,
-      "rtf": 0.12255310103660677,
+      "rtf": 0.12577326695730048,
       "runs": [
        {
-        "ttfa_s": 0.0542730949819088,
-        "total_s": 0.2024110034108162,
+        "ttfa_s": 0.05831323564052582,
+        "total_s": 0.20626815780997276,
         "audio_s": 1.64
        },
        {
-        "ttfa_s": 0.04956074431538582,
-        "total_s": 0.2009870857000351,
+        "ttfa_s": 0.057171665132045746,
+        "total_s": 0.2086780034005642,
         "audio_s": 1.64
        },
        {
-        "ttfa_s": 0.0474734902381897,
-        "total_s": 0.18705229088664055,
+        "ttfa_s": 0.05430762842297554,
+        "total_s": 0.1951480582356453,
         "audio_s": 1.64
        }
       ]
      },
      "medium": {
       "text": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
-      "ttfa_s": 0.05540038272738457,
-      "total_s": 0.6283704601228237,
+      "ttfa_s": 0.05769968777894974,
+      "total_s": 0.5807506777346134,
       "audio_s": 5.8,
-      "rtf": 0.10833973450393512,
+      "rtf": 0.10012942719562301,
       "runs": [
        {
-        "ttfa_s": 0.07911194488406181,
-        "total_s": 0.6283704601228237,
+        "ttfa_s": 0.08804705739021301,
+        "total_s": 0.6043195649981499,
         "audio_s": 5.8
        },
        {
-        "ttfa_s": 0.045317642390728,
-        "total_s": 0.5719738379120827,
+        "ttfa_s": 0.05769968777894974,
+        "total_s": 0.5807506777346134,
         "audio_s": 5.8
        },
        {
-        "ttfa_s": 0.05540038272738457,
-        "total_s": 0.6343158297240734,
+        "ttfa_s": 0.053736962378025055,
+        "total_s": 0.5736198350787163,
         "audio_s": 5.8
        }
       ]
      },
      "long": {
       "text": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
-      "ttfa_s": 0.10954342037439346,
-      "total_s": 2.1388816125690937,
+      "ttfa_s": 0.08907172456383705,
+      "total_s": 1.8580109253525734,
       "audio_s": 18.36,
-      "rtf": 0.11649681985670446,
+      "rtf": 0.10119885214338635,
       "runs": [
        {
-        "ttfa_s": 0.15795109793543816,
-        "total_s": 1.971972893923521,
+        "ttfa_s": 0.13630527257919312,
+        "total_s": 1.9045833311975002,
         "audio_s": 18.36
        },
        {
-        "ttfa_s": 0.10250777378678322,
-        "total_s": 2.1388816125690937,
+        "ttfa_s": 0.08907172456383705,
+        "total_s": 1.8386581502854824,
         "audio_s": 18.36
        },
        {
-        "ttfa_s": 0.10954342037439346,
-        "total_s": 2.1678931266069412,
+        "ttfa_s": 0.08625416085124016,
+        "total_s": 1.8580109253525734,
         "audio_s": 18.36
        }
       ]
      },
      "numbers": {
       "text": "Your appointment is on March 14th at 3:45 p.m., and the total cost is $1,280.50, including 19% VAT.",
-      "ttfa_s": 0.07202090322971344,
-      "total_s": 1.2411090396344662,
+      "ttfa_s": 0.07047243416309357,
+      "total_s": 1.232987992465496,
       "audio_s": 11.64,
-      "rtf": 0.10662448794110534,
+      "rtf": 0.10592680347641718,
       "runs": [
        {
-        "ttfa_s": 0.1009928472340107,
-        "total_s": 1.2796254828572273,
+        "ttfa_s": 0.10106217861175537,
+        "total_s": 1.2390737012028694,
         "audio_s": 11.64
        },
        {
-        "ttfa_s": 0.07140019163489342,
-        "total_s": 1.2411090396344662,
+        "ttfa_s": 0.06346593424677849,
+        "total_s": 1.232987992465496,
         "audio_s": 11.64
        },
        {
-        "ttfa_s": 0.07202090322971344,
-        "total_s": 1.1685444191098213,
+        "ttfa_s": 0.07047243416309357,
+        "total_s": 1.1832747086882591,
         "audio_s": 11.64
        }
       ]
      },
      "question": {
       "text": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
-      "ttfa_s": 0.052985720336437225,
-      "total_s": 0.5907408818602562,
+      "ttfa_s": 0.05698743462562561,
+      "total_s": 0.5868169963359833,
       "audio_s": 5.48,
-      "rtf": 0.1077994309963971,
+      "rtf": 0.10708339349196774,
       "runs": [
        {
-        "ttfa_s": 0.06737155094742775,
-        "total_s": 0.5907408818602562,
+        "ttfa_s": 0.06516408175230026,
+        "total_s": 0.6009362451732159,
         "audio_s": 5.48
        },
        {
-        "ttfa_s": 0.052985720336437225,
-        "total_s": 0.5753202475607395,
+        "ttfa_s": 0.0533558614552021,
+        "total_s": 0.5868169963359833,
         "audio_s": 5.48
        },
        {
-        "ttfa_s": 0.05116579309105873,
-        "total_s": 0.6085209064185619,
+        "ttfa_s": 0.05698743462562561,
+        "total_s": 0.5859878361225128,
         "audio_s": 5.48
        }
       ]
@@ -13065,131 +13065,131 @@
      "OPENBLAS_NUM_THREADS": "1",
      "MKL_NUM_THREADS": "1"
     },
-    "load_s": 4.244266550987959,
-    "rss_start_mb": 30.65234375,
-    "rss_after_load_mb": 691.70703125,
-    "peak_rss_mb": 692.84765625,
-    "rtf_overall": 0.004256898086368859,
-    "speed_x": 234.91283552268493,
-    "ttfa_median_s": 0.0013809949159622192,
-    "ttfa_short_s": 0.0013809949159622192,
+    "load_s": 3.555353458970785,
+    "rss_start_mb": 30.52734375,
+    "rss_after_load_mb": 691.51953125,
+    "peak_rss_mb": 692.68359375,
+    "rtf_overall": 0.0034306501636801544,
+    "speed_x": 291.48993697663184,
+    "ttfa_median_s": 0.001024823635816574,
+    "ttfa_short_s": 0.001024823635816574,
     "sentences": {
      "short": {
       "text": "Hi, I'm ready when you are.",
-      "ttfa_s": 0.0013809949159622192,
-      "total_s": 0.01374070718884468,
+      "ttfa_s": 0.001024823635816574,
+      "total_s": 0.010092448443174362,
       "audio_s": 2.15,
-      "rtf": 0.006391026599462643,
+      "rtf": 0.004694162066592727,
       "runs": [
        {
-        "ttfa_s": 0.0015532635152339935,
-        "total_s": 0.01374070718884468,
+        "ttfa_s": 0.0010123997926712036,
+        "total_s": 0.010092448443174362,
         "audio_s": 2.15
        },
        {
-        "ttfa_s": 0.0013763867318630219,
-        "total_s": 0.013445492833852768,
+        "ttfa_s": 0.0012278258800506592,
+        "total_s": 0.00894477590918541,
         "audio_s": 2.15
        },
        {
-        "ttfa_s": 0.0013809949159622192,
-        "total_s": 0.017043717205524445,
+        "ttfa_s": 0.001024823635816574,
+        "total_s": 0.011390671133995056,
         "audio_s": 2.15
        }
       ]
      },
      "medium": {
       "text": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
-      "ttfa_s": 0.0012649782001972198,
-      "total_s": 0.027871128171682358,
+      "ttfa_s": 0.0009518451988697052,
+      "total_s": 0.019046783447265625,
       "audio_s": 5.675,
-      "rtf": 0.004911212012631253,
+      "rtf": 0.003356261400399229,
       "runs": [
        {
-        "ttfa_s": 0.001318506896495819,
-        "total_s": 0.02810356765985489,
+        "ttfa_s": 0.0008167289197444916,
+        "total_s": 0.0187336765229702,
         "audio_s": 5.675
        },
        {
-        "ttfa_s": 0.0012495815753936768,
-        "total_s": 0.027871128171682358,
+        "ttfa_s": 0.000994361937046051,
+        "total_s": 0.019046783447265625,
         "audio_s": 5.675
        },
        {
-        "ttfa_s": 0.0012649782001972198,
-        "total_s": 0.02404751256108284,
+        "ttfa_s": 0.0009518451988697052,
+        "total_s": 0.020387057214975357,
         "audio_s": 5.675
        }
       ]
      },
      "long": {
       "text": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
-      "ttfa_s": 0.0014801397919654846,
-      "total_s": 0.07593095302581787,
+      "ttfa_s": 0.0010392293334007263,
+      "total_s": 0.05762472003698349,
       "audio_s": 17.975,
-      "rtf": 0.004224253297681105,
+      "rtf": 0.0032058258713203607,
       "runs": [
        {
-        "ttfa_s": 0.0011412948369979858,
-        "total_s": 0.060664162039756775,
+        "ttfa_s": 0.001188427209854126,
+        "total_s": 0.055733077228069305,
         "audio_s": 17.975
        },
        {
-        "ttfa_s": 0.0015465505421161652,
-        "total_s": 0.07655645906925201,
+        "ttfa_s": 0.0010392293334007263,
+        "total_s": 0.05762472003698349,
         "audio_s": 17.975
        },
        {
-        "ttfa_s": 0.0014801397919654846,
-        "total_s": 0.07593095302581787,
+        "ttfa_s": 0.000957973301410675,
+        "total_s": 0.060378141701221466,
         "audio_s": 17.975
        }
       ]
      },
      "numbers": {
       "text": "Your appointment is on March 14th at 3:45 p.m., and the total cost is $1,280.50, including 19% VAT.",
-      "ttfa_s": 0.00153375044465065,
-      "total_s": 0.03866564854979515,
+      "ttfa_s": 0.0014027729630470276,
+      "total_s": 0.037703730165958405,
       "audio_s": 10.525,
-      "rtf": 0.0036736958242085654,
+      "rtf": 0.0035823021535352404,
       "runs": [
        {
-        "ttfa_s": 0.00153375044465065,
-        "total_s": 0.03866564854979515,
+        "ttfa_s": 0.0015076734125614166,
+        "total_s": 0.037703730165958405,
         "audio_s": 10.525
        },
        {
-        "ttfa_s": 0.0014923661947250366,
-        "total_s": 0.042156293988227844,
+        "ttfa_s": 0.0014027729630470276,
+        "total_s": 0.039483845233917236,
         "audio_s": 10.525
        },
        {
-        "ttfa_s": 0.001700073480606079,
-        "total_s": 0.036578476428985596,
+        "ttfa_s": 0.0014013051986694336,
+        "total_s": 0.035603757947683334,
         "audio_s": 10.525
        }
       ]
      },
      "question": {
       "text": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
-      "ttfa_s": 0.0009102672338485718,
-      "total_s": 0.021836325526237488,
+      "ttfa_s": 0.001017741858959198,
+      "total_s": 0.01901926100254059,
       "audio_s": 5.5,
-      "rtf": 0.0039702410047704525,
+      "rtf": 0.0034580474550073795,
       "runs": [
        {
-        "ttfa_s": 0.0009483173489570618,
-        "total_s": 0.021836325526237488,
+        "ttfa_s": 0.001032225787639618,
+        "total_s": 0.01867387443780899,
         "audio_s": 5.5
        },
        {
-        "ttfa_s": 0.0009102672338485718,
-        "total_s": 0.021901171654462814,
+        "ttfa_s": 0.0009377375245094299,
+        "total_s": 0.01901926100254059,
         "audio_s": 5.5
        },
        {
-        "ttfa_s": 0.0008483827114105225,
-        "total_s": 0.020942650735378265,
+        "ttfa_s": 0.001017741858959198,
+        "total_s": 0.019232414662837982,
         "audio_s": 5.5
        }
       ]
@@ -13209,131 +13209,131 @@
      "OPENBLAS_NUM_THREADS": "4",
      "MKL_NUM_THREADS": "4"
     },
-    "load_s": 3.7170866318047047,
-    "rss_start_mb": 30.55859375,
-    "rss_after_load_mb": 691.80078125,
-    "peak_rss_mb": 693.1796875,
-    "rtf_overall": 0.0033031450334025654,
-    "speed_x": 302.7417778776433,
-    "ttfa_median_s": 0.000967271625995636,
-    "ttfa_short_s": 0.0009808354079723358,
+    "load_s": 3.616795025765896,
+    "rss_start_mb": 30.59765625,
+    "rss_after_load_mb": 691.7578125,
+    "peak_rss_mb": 692.8828125,
+    "rtf_overall": 0.003525333103845736,
+    "speed_x": 283.66113798129146,
+    "ttfa_median_s": 0.0012010633945465088,
+    "ttfa_short_s": 0.001515798270702362,
     "sentences": {
      "short": {
       "text": "Hi, I'm ready when you are.",
-      "ttfa_s": 0.0009808354079723358,
-      "total_s": 0.009235970675945282,
+      "ttfa_s": 0.001515798270702362,
+      "total_s": 0.01254204660654068,
       "audio_s": 2.15,
-      "rtf": 0.0042958003143931545,
+      "rtf": 0.005833510049553805,
       "runs": [
        {
-        "ttfa_s": 0.0011081397533416748,
-        "total_s": 0.00890308991074562,
+        "ttfa_s": 0.001515798270702362,
+        "total_s": 0.011237181723117828,
         "audio_s": 2.15
        },
        {
-        "ttfa_s": 0.0009808354079723358,
-        "total_s": 0.009235970675945282,
+        "ttfa_s": 0.0015480853617191315,
+        "total_s": 0.01254204660654068,
         "audio_s": 2.15
        },
        {
-        "ttfa_s": 0.000951133668422699,
-        "total_s": 0.011595960706472397,
+        "ttfa_s": 0.0014186017215251923,
+        "total_s": 0.013321690261363983,
         "audio_s": 2.15
        }
       ]
      },
      "medium": {
       "text": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
-      "ttfa_s": 0.0008035488426685333,
-      "total_s": 0.018333833664655685,
+      "ttfa_s": 0.0012010633945465088,
+      "total_s": 0.021685682237148285,
       "audio_s": 5.675,
-      "rtf": 0.0032306314827587113,
+      "rtf": 0.003821265592449037,
       "runs": [
        {
-        "ttfa_s": 0.0008916556835174561,
-        "total_s": 0.018333833664655685,
+        "ttfa_s": 0.0008279271423816681,
+        "total_s": 0.021685682237148285,
         "audio_s": 5.675
        },
        {
-        "ttfa_s": 0.0007944293320178986,
-        "total_s": 0.017608866095542908,
+        "ttfa_s": 0.0012831240892410278,
+        "total_s": 0.02520953118801117,
         "audio_s": 5.675
        },
        {
-        "ttfa_s": 0.0008035488426685333,
-        "total_s": 0.0185784250497818,
+        "ttfa_s": 0.0012010633945465088,
+        "total_s": 0.02016584947705269,
         "audio_s": 5.675
        }
       ]
      },
      "long": {
       "text": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
-      "ttfa_s": 0.000967271625995636,
-      "total_s": 0.05657033249735832,
+      "ttfa_s": 0.0010995455086231232,
+      "total_s": 0.05675356462597847,
       "audio_s": 17.975,
-      "rtf": 0.0031471673155693083,
+      "rtf": 0.00315736103621577,
       "runs": [
        {
-        "ttfa_s": 0.0010434500873088837,
-        "total_s": 0.06042863801121712,
+        "ttfa_s": 0.001092609018087387,
+        "total_s": 0.05684861168265343,
         "audio_s": 17.975
        },
        {
-        "ttfa_s": 0.0009333118796348572,
-        "total_s": 0.05657033249735832,
+        "ttfa_s": 0.0011205300688743591,
+        "total_s": 0.05597854405641556,
         "audio_s": 17.975
        },
        {
-        "ttfa_s": 0.000967271625995636,
-        "total_s": 0.05391750484704971,
+        "ttfa_s": 0.0010995455086231232,
+        "total_s": 0.05675356462597847,
         "audio_s": 17.975
        }
       ]
      },
      "numbers": {
       "text": "Your appointment is on March 14th at 3:45 p.m., and the total cost is $1,280.50, including 19% VAT.",
-      "ttfa_s": 0.001284237951040268,
-      "total_s": 0.03519261255860329,
+      "ttfa_s": 0.0013193786144256592,
+      "total_s": 0.03748352825641632,
       "audio_s": 10.525,
-      "rtf": 0.0033437161575870103,
+      "rtf": 0.003561380356904163,
       "runs": [
        {
-        "ttfa_s": 0.0012139566242694855,
-        "total_s": 0.03519261255860329,
+        "ttfa_s": 0.001324232667684555,
+        "total_s": 0.037697866559028625,
         "audio_s": 10.525
        },
        {
-        "ttfa_s": 0.001284237951040268,
-        "total_s": 0.035647887736558914,
+        "ttfa_s": 0.0013193786144256592,
+        "total_s": 0.03304460272192955,
         "audio_s": 10.525
        },
        {
-        "ttfa_s": 0.0013846494257450104,
-        "total_s": 0.033509865403175354,
+        "ttfa_s": 0.0012006722390651703,
+        "total_s": 0.03748352825641632,
         "audio_s": 10.525
        }
       ]
      },
      "question": {
       "text": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
-      "ttfa_s": 0.0008625872433185577,
-      "total_s": 0.018821291625499725,
+      "ttfa_s": 0.0008492805063724518,
+      "total_s": 0.018982235342264175,
       "audio_s": 5.5,
-      "rtf": 0.003422053022818132,
+      "rtf": 0.0034513155167753048,
       "runs": [
        {
-        "ttfa_s": 0.0008625872433185577,
-        "total_s": 0.018821291625499725,
+        "ttfa_s": 0.0011763311922550201,
+        "total_s": 0.02008073404431343,
         "audio_s": 5.5
        },
        {
-        "ttfa_s": 0.0008654333651065826,
-        "total_s": 0.017707128077745438,
+        "ttfa_s": 0.0008201934397220612,
+        "total_s": 0.018982235342264175,
         "audio_s": 5.5
        },
        {
-        "ttfa_s": 0.0008450336754322052,
-        "total_s": 0.023611482232809067,
+        "ttfa_s": 0.0008492805063724518,
+        "total_s": 0.01871386170387268,
         "audio_s": 5.5
        }
       ]
@@ -13355,131 +13355,131 @@
      "OPENBLAS_NUM_THREADS": "1",
      "MKL_NUM_THREADS": "1"
     },
-    "load_s": 1.5300715304911137,
-    "rss_start_mb": 30.65625,
-    "rss_after_load_mb": 273.3671875,
-    "peak_rss_mb": 337.23046875,
-    "rtf_overall": 0.0506955993110207,
-    "speed_x": 19.725578030253413,
-    "ttfa_median_s": 0.029861949384212494,
-    "ttfa_short_s": 0.02814609557390213,
+    "load_s": 1.5545788668096066,
+    "rss_start_mb": 30.66015625,
+    "rss_after_load_mb": 273.34375,
+    "peak_rss_mb": 336.8828125,
+    "rtf_overall": 0.051806730702626466,
+    "speed_x": 19.302511207280304,
+    "ttfa_median_s": 0.03007390722632408,
+    "ttfa_short_s": 0.03023693710565567,
     "sentences": {
      "short": {
       "text": "Hi, I'm ready when you are.",
-      "ttfa_s": 0.02814609557390213,
-      "total_s": 0.0576242096722126,
+      "ttfa_s": 0.03023693710565567,
+      "total_s": 0.05936995521187782,
       "audio_s": 1.6746666666666667,
-      "rtf": 0.03440936087114606,
+      "rtf": 0.03545180446569137,
       "runs": [
        {
-        "ttfa_s": 0.03188275545835495,
-        "total_s": 0.061494484543800354,
+        "ttfa_s": 0.03032395988702774,
+        "total_s": 0.05936995521187782,
         "audio_s": 1.6746666666666667
        },
        {
-        "ttfa_s": 0.02814609557390213,
-        "total_s": 0.0576242096722126,
+        "ttfa_s": 0.03023693710565567,
+        "total_s": 0.058985210955142975,
         "audio_s": 1.6746666666666667
        },
        {
-        "ttfa_s": 0.02598440647125244,
-        "total_s": 0.05518094077706337,
+        "ttfa_s": 0.029750745743513107,
+        "total_s": 0.06144973263144493,
         "audio_s": 1.6746666666666667
        }
       ]
      },
      "medium": {
       "text": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
-      "ttfa_s": 0.030121829360723495,
-      "total_s": 0.2989145778119564,
+      "ttfa_s": 0.024590298533439636,
+      "total_s": 0.3109130561351776,
       "audio_s": 6.026666666666666,
-      "rtf": 0.049598657822780376,
+      "rtf": 0.051589555774642304,
       "runs": [
        {
-        "ttfa_s": 0.024877145886421204,
-        "total_s": 0.2989145778119564,
+        "ttfa_s": 0.025982752442359924,
+        "total_s": 0.3109130561351776,
         "audio_s": 6.026666666666666
        },
        {
-        "ttfa_s": 0.030121829360723495,
-        "total_s": 0.3115624748170376,
+        "ttfa_s": 0.022746045142412186,
+        "total_s": 0.29950740933418274,
         "audio_s": 6.026666666666666
        },
        {
-        "ttfa_s": 0.030179832130670547,
-        "total_s": 0.2921450138092041,
+        "ttfa_s": 0.024590298533439636,
+        "total_s": 0.31899043545126915,
         "audio_s": 6.026666666666666
        }
       ]
      },
      "long": {
       "text": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
-      "ttfa_s": 0.029861949384212494,
-      "total_s": 0.9070422276854515,
+      "ttfa_s": 0.03007390722632408,
+      "total_s": 0.938507329672575,
       "audio_s": 19.296,
-      "rtf": 0.04700674894721453,
+      "rtf": 0.04863740307175451,
       "runs": [
        {
-        "ttfa_s": 0.02875211462378502,
-        "total_s": 0.861459169536829,
+        "ttfa_s": 0.03007390722632408,
+        "total_s": 0.938507329672575,
         "audio_s": 19.296
        },
        {
-        "ttfa_s": 0.03184262290596962,
-        "total_s": 0.9070422276854515,
+        "ttfa_s": 0.03236323222517967,
+        "total_s": 0.9836118780076504,
         "audio_s": 19.296
        },
        {
-        "ttfa_s": 0.029861949384212494,
-        "total_s": 1.00699083507061,
+        "ttfa_s": 0.029883835464715958,
+        "total_s": 0.9375615157186985,
         "audio_s": 19.296
        }
       ]
      },
      "numbers": {
       "text": "Your appointment is on March 14th at 3:45 p.m., and the total cost is $1,280.50, including 19% VAT.",
-      "ttfa_s": 0.03087911382317543,
-      "total_s": 0.7028091736137867,
+      "ttfa_s": 0.03374052420258522,
+      "total_s": 0.7006096914410591,
       "audio_s": 11.573333333333334,
-      "rtf": 0.06072659910257373,
+      "rtf": 0.06053655167981501,
       "runs": [
        {
-        "ttfa_s": 0.032687339931726456,
-        "total_s": 0.7028091736137867,
+        "ttfa_s": 0.03374052420258522,
+        "total_s": 0.7006096914410591,
         "audio_s": 11.573333333333334
        },
        {
-        "ttfa_s": 0.030264459550380707,
-        "total_s": 0.7001833133399487,
+        "ttfa_s": 0.03728729486465454,
+        "total_s": 0.7139208801090717,
         "audio_s": 11.573333333333334
        },
        {
-        "ttfa_s": 0.03087911382317543,
-        "total_s": 0.7031257301568985,
+        "ttfa_s": 0.032881610095500946,
+        "total_s": 0.650894220918417,
         "audio_s": 11.573333333333334
        }
       ]
      },
      "question": {
       "text": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
-      "ttfa_s": 0.025831367820501328,
-      "total_s": 0.2917945869266987,
+      "ttfa_s": 0.027567081153392792,
+      "total_s": 0.29827897995710373,
       "audio_s": 5.973333333333334,
-      "rtf": 0.048849540222103575,
+      "rtf": 0.04993509709103299,
       "runs": [
        {
-        "ttfa_s": 0.035071250051259995,
-        "total_s": 0.3479311689734459,
+        "ttfa_s": 0.029551438987255096,
+        "total_s": 0.2994380556046963,
         "audio_s": 5.973333333333334
        },
        {
-        "ttfa_s": 0.02530677244067192,
-        "total_s": 0.2917945869266987,
+        "ttfa_s": 0.025779712945222855,
+        "total_s": 0.289704293012619,
         "audio_s": 5.973333333333334
        },
        {
-        "ttfa_s": 0.025831367820501328,
-        "total_s": 0.2708338797092438,
+        "ttfa_s": 0.027567081153392792,
+        "total_s": 0.29827897995710373,
         "audio_s": 5.973333333333334
        }
       ]
@@ -13499,131 +13499,131 @@
      "OPENBLAS_NUM_THREADS": "4",
      "MKL_NUM_THREADS": "4"
     },
-    "load_s": 1.5138071849942207,
-    "rss_start_mb": 30.63671875,
-    "rss_after_load_mb": 273.43359375,
-    "peak_rss_mb": 340.6015625,
-    "rtf_overall": 0.035764069022776714,
-    "speed_x": 27.96102421576079,
-    "ttfa_median_s": 0.02413710206747055,
-    "ttfa_short_s": 0.02664266526699066,
+    "load_s": 1.5011892169713974,
+    "rss_start_mb": 30.60546875,
+    "rss_after_load_mb": 273.3671875,
+    "peak_rss_mb": 339.3125,
+    "rtf_overall": 0.03613278946515451,
+    "speed_x": 27.675693319066134,
+    "ttfa_median_s": 0.02450357750058174,
+    "ttfa_short_s": 0.028958246111869812,
     "sentences": {
      "short": {
       "text": "Hi, I'm ready when you are.",
-      "ttfa_s": 0.02664266526699066,
-      "total_s": 0.05376068502664566,
+      "ttfa_s": 0.028958246111869812,
+      "total_s": 0.05859224498271942,
       "audio_s": 1.6746666666666667,
-      "rtf": 0.032102319880560705,
+      "rtf": 0.034987407433948695,
       "runs": [
        {
-        "ttfa_s": 0.02664266526699066,
-        "total_s": 0.05376068502664566,
+        "ttfa_s": 0.0327872708439827,
+        "total_s": 0.06630876660346985,
         "audio_s": 1.6746666666666667
        },
        {
-        "ttfa_s": 0.02574853226542473,
-        "total_s": 0.052648529410362244,
+        "ttfa_s": 0.026926327496767044,
+        "total_s": 0.05536255985498428,
         "audio_s": 1.6746666666666667
        },
        {
-        "ttfa_s": 0.02817331627011299,
-        "total_s": 0.05467361584305763,
+        "ttfa_s": 0.028958246111869812,
+        "total_s": 0.05859224498271942,
         "audio_s": 1.6746666666666667
        }
       ]
      },
      "medium": {
       "text": "The weather in Munich looks clear today, so it is a good afternoon for a long walk with the dog.",
-      "ttfa_s": 0.021905038505792618,
-      "total_s": 0.21420583501458168,
+      "ttfa_s": 0.021300800144672394,
+      "total_s": 0.2319721169769764,
       "audio_s": 6.026666666666666,
-      "rtf": 0.03554300359755227,
+      "rtf": 0.03849094861343635,
       "runs": [
        {
-        "ttfa_s": 0.021046191453933716,
-        "total_s": 0.23872371390461922,
+        "ttfa_s": 0.026162821799516678,
+        "total_s": 0.27463121712207794,
         "audio_s": 6.026666666666666
        },
        {
-        "ttfa_s": 0.021905038505792618,
-        "total_s": 0.21420583501458168,
+        "ttfa_s": 0.02091233804821968,
+        "total_s": 0.2319721169769764,
         "audio_s": 6.026666666666666
        },
        {
-        "ttfa_s": 0.022271163761615753,
-        "total_s": 0.21135720238089561,
+        "ttfa_s": 0.021300800144672394,
+        "total_s": 0.2155231609940529,
         "audio_s": 6.026666666666666
        }
       ]
      },
      "long": {
       "text": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week, because the new speech model still needs more testing on slower devices. After that, we will collect feedback from early users and decide which features stay in the final version.",
-      "ttfa_s": 0.02413710206747055,
-      "total_s": 0.6524860374629498,
+      "ttfa_s": 0.025792673230171204,
+      "total_s": 0.6521314978599548,
       "audio_s": 19.296,
-      "rtf": 0.03381457490997874,
+      "rtf": 0.03379620117433431,
       "runs": [
        {
-        "ttfa_s": 0.02413710206747055,
-        "total_s": 0.6524860374629498,
+        "ttfa_s": 0.025958780199289322,
+        "total_s": 0.6521314978599548,
         "audio_s": 19.296
        },
        {
-        "ttfa_s": 0.02828364074230194,
-        "total_s": 0.6540706902742386,
+        "ttfa_s": 0.025792673230171204,
+        "total_s": 0.6620039902627468,
         "audio_s": 19.296
        },
        {
-        "ttfa_s": 0.023708898574113846,
-        "total_s": 0.6226659528911114,
+        "ttfa_s": 0.023064780980348587,
+        "total_s": 0.6282545253634453,
         "audio_s": 19.296
        }
       ]
      },
      "numbers": {
       "text": "Your appointment is on March 14th at 3:45 p.m., and the total cost is $1,280.50, including 19% VAT.",
-      "ttfa_s": 0.026701584458351135,
-      "total_s": 0.45605964958667755,
+      "ttfa_s": 0.02450357750058174,
+      "total_s": 0.44474195688962936,
       "audio_s": 11.573333333333334,
-      "rtf": 0.03940607571313458,
+      "rtf": 0.03842816447779055,
       "runs": [
        {
-        "ttfa_s": 0.025205016136169434,
-        "total_s": 0.46322907134890556,
+        "ttfa_s": 0.02306358516216278,
+        "total_s": 0.44474195688962936,
         "audio_s": 11.573333333333334
        },
        {
-        "ttfa_s": 0.026701584458351135,
-        "total_s": 0.45605964958667755,
+        "ttfa_s": 0.027086064219474792,
+        "total_s": 0.4336877912282944,
         "audio_s": 11.573333333333334
        },
        {
-        "ttfa_s": 0.028447553515434265,
-        "total_s": 0.4495498724281788,
+        "ttfa_s": 0.02450357750058174,
+        "total_s": 0.4490616247057915,
         "audio_s": 11.573333333333334
        }
       ]
      },
      "question": {
       "text": "Do you want me to book the table for eight people, or should I wait until you check with your friends?",
-      "ttfa_s": 0.021930664777755737,
-      "total_s": 0.21656248345971107,
+      "ttfa_s": 0.022429712116718292,
+      "total_s": 0.2220611572265625,
       "audio_s": 5.973333333333334,
-      "rtf": 0.03625488004347841,
+      "rtf": 0.03717541694641113,
       "runs": [
        {
-        "ttfa_s": 0.022252988070249557,
-        "total_s": 0.22324565425515175,
+        "ttfa_s": 0.022429712116718292,
+        "total_s": 0.21076302602887154,
         "audio_s": 5.973333333333334
        },
        {
-        "ttfa_s": 0.021211430430412292,
-        "total_s": 0.21430539339780807,
+        "ttfa_s": 0.02005978301167488,
+        "total_s": 0.2220611572265625,
         "audio_s": 5.973333333333334
        },
        {
-        "ttfa_s": 0.021930664777755737,
-        "total_s": 0.21656248345971107,
+        "ttfa_s": 0.02312219887971878,
+        "total_s": 0.22808432579040527,
         "audio_s": 5.973333333333334
        }
       ]
