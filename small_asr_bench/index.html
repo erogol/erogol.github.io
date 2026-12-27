@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Small CPU ASR Benchmark — December 2026</title><meta name="description" content="December 2026: 10 passing CPU ASR models + 2 speed-gate drops. Pick: Parakeet TDT 0.6B v3 int8."><meta property="og:title" content="Small CPU ASR Benchmark — December 2026"><meta property="og:description" content="December 2026: 10 passing CPU ASR models + 2 speed-gate drops. Pick: Parakeet TDT 0.6B v3 int8."><meta property="og:type" content="website"><meta property="og:url" content="https://erogol.com/small_asr_bench/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Small CPU ASR Benchmark — December 2026"><meta name="twitter:description" content="December 2026: 10 passing CPU ASR models + 2 speed-gate drops. Pick: Parakeet TDT 0.6B v3 int8."><link rel="canonical" href="https://erogol.com/small_asr_bench/"><link rel="icon" href="data:,">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FJWPNMDQTK"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FJWPNMDQTK');</script>
+<title>Small CPU ASR Benchmark — December 2026</title><meta name="description" content="December 2026: 10 passing CPU ASR models + 2 speed-gate drops. Pick: Parakeet TDT 0.6B v3 int8."><meta property="og:title" content="Small CPU ASR Benchmark — December 2026"><meta property="og:description" content="December 2026: 10 passing CPU ASR models + 2 speed-gate drops. Pick: Parakeet TDT 0.6B v3 int8."><meta property="og:type" content="website"><meta property="og:url" content="https://erogol.com/small_asr_bench/"><meta property="og:image" content="https://erogol.com/small_asr_bench/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Small CPU ASR Benchmark — December 2026"><meta name="twitter:description" content="December 2026: 10 passing CPU ASR models + 2 speed-gate drops. Pick: Parakeet TDT 0.6B v3 int8."><meta name="twitter:image" content="https://erogol.com/small_asr_bench/og-card.png"><link rel="canonical" href="https://erogol.com/small_asr_bench/"><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light;--ink:#17222b;--muted:#44525c;--line:#e1e7ea;--paper:#fff;--wash:#f4f7f8;--green:#126044;--green-bg:#eaf5ee;--accent:#096b78}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1000px;margin:auto;padding:32px 20px 48px}
+.wrap{max-width:1360px;margin:auto;padding:32px 20px 48px}
 a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c06000;outline-offset:3px}
 h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:.15em 0 .3em}
@@ -13,7 +14,7 @@ h2{font-size:1.3rem;margin:44px 0 10px}
 p,ul{max-width:48rem}li{margin:.3em 0}
 .eyebrow,.muted{color:var(--muted)}.eyebrow{font-size:.85rem;margin:0}.small{font-size:.85rem}
 .lede{font-size:1.08rem;margin:0}
-.pick{margin:28px 0 0;padding:20px 22px;background:var(--green-bg);border-radius:10px}
+.pick{max-width:1000px;margin:28px 0 0;padding:20px 22px;background:var(--green-bg);border-radius:10px}
 .pick .label{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .pick h2{margin:2px 0 14px;font-size:1.6rem}.pick h2 a{color:var(--ink);text-decoration:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -24,7 +25,7 @@ select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line
 .seg{display:inline-flex;background:var(--wash);border-radius:8px;padding:2px}
 .seg button,.tabs button{font:inherit;font-size:.85rem;border:0;background:none;color:var(--muted);border-radius:6px;padding:5px 10px;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-#chart{position:relative}#chart svg{display:block;width:100%;height:auto}
+#chart{position:relative;max-width:1000px}#chart svg{display:block;width:100%;height:auto}
 #chart text{font-size:11px;fill:var(--muted)}#chart text.name{fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
 #chart .grid{stroke:var(--line)}
 #chart .front{fill:none;stroke:var(--green);stroke-width:1.5;stroke-dasharray:5 4}
@@ -32,14 +33,14 @@ select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:.8rem;white-space:nowrap;z-index:3}
 #tip[hidden]{display:none}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.88rem}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-thead th{font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
 tbody th{font-weight:600}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.txt{font-size:.8rem;color:var(--muted);white-space:nowrap}
+td.txt{font-size:.78rem;color:var(--muted);white-space:nowrap}
 td.top{font-weight:700;color:var(--green)}
-#results-table th:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:inset -1px 0 0 var(--line);min-width:180px}
+#results-table th:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:inset -1px 0 0 var(--line);min-width:155px}
 #results-table tr.best th:first-child{background:var(--green-bg)}tr.best{background:var(--green-bg)}
 .sort{all:unset;cursor:pointer}.sort:hover{color:var(--accent)}.sort:focus-visible{outline:3px solid #c06000}
 th[aria-sort] .sort{color:var(--ink)}th[aria-sort=ascending] .sort::after{content:" ↑"}th[aria-sort=descending] .sort::after{content:" ↓"}
@@ -81,12 +82,13 @@ Whisper processes a 30-second window for each clip, so short clips stay slow.</p
 <li><b>Threads:</b> each run pins its process to 1 or 4 cores with <code>os.sched_setaffinity</code>.
 One model and one thread count per process.</li>
 <li><b>Test set:</b> 200 clips, 19.54 minutes, 16 kHz mono, deterministic
-(SHA-256 <code>db57eac1…</code>). 60 clean LibriSpeech; 60 hard
+(SHA-256 <code>db57eac1…</code> over the manifest plus all 200 WAV files). 60 clean LibriSpeech; 60 hard
 (LibriSpeech-other, AMI SDM, Earnings-22); 50 short 2–5 s (LibriSpeech);
 30 silence and non-speech (synthetic and ESC-50).</li>
 <li><b>WER:</b> Whisper English text normalizer. Overall WER covers the clean, hard and short slices.
 <b>Halluc.</b> is the share of silence and non-speech clips with any output.</li>
-<li><b>Speed:</b> audio duration divided by compute time. RTF is the inverse. MB means MiB.</li>
+<li><b>Speed and latency:</b> speed is audio duration divided by compute time (RTF is the inverse).
+<b>Short latency</b> is the median inference time on the 50 short clips. MB means MiB.</li>
 <li><b>Gates:</b> disk ≤ 1.5 GB, peak RSS ≤ 3 GB, RTF ≤ 1.0 at 4 threads.</li>
 <li><b>AMI SDM audio is raw:</b> quiet far-field audio, median RMS -49.1 dBFS, no gain applied.</li>
 <li><b>Zipformer is slower at 4 threads than at 1.</b> A likely cause is that its thread pools
@@ -99,7 +101,7 @@ only the start of a run, so later load can change a timing.</li>
 and AMI (CC BY 4.0) and Earnings-22 (CC BY-SA 4.0). No audio is redistributed.</li></ul></section>
 <footer><p>Benchmark and site by <a href="https://erogol.com">Eren Golge</a>. See also the
 <a href="https://erogol.com/small_tts_bench/">small CPU TTS benchmark</a>.</p><p>Created by KeCHe.</p></footer>
-</main><script type="application/json" id="data">[{"name": "Parakeet TDT 0.6B v3 (int8)", "short": "Parakeet TDT 0.6B v3", "runs": {"1": {"overall_wer": 5.065597667638484, "hard_wer": 10.551330798479087, "speed_x": 4.799988296631742, "short_lat_ms": 796.1594462394714, "peak_rss_mb": 1071.45703125, "disk_mb": 640.4947195053101}, "4": {"overall_wer": 5.065597667638484, "hard_wer": 10.551330798479087, "speed_x": 10.320022718413318, "short_lat_ms": 442.8104907274246, "peak_rss_mb": 1081.17578125, "disk_mb": 640.4947195053101}}}, {"name": "Parakeet TDT 0.6B v2 (int8)", "short": "Parakeet TDT 0.6B v2", "runs": {"1": {"overall_wer": 5.357142857142857, "hard_wer": 11.50190114068441, "speed_x": 4.4563465303487355, "short_lat_ms": 853.8300823420286, "peak_rss_mb": 1064.9609375, "disk_mb": 630.6538829803467}, "4": {"overall_wer": 5.357142857142857, "hard_wer": 11.50190114068441, "speed_x": 8.542939331808501, "short_lat_ms": 514.6325565874577, "peak_rss_mb": 1065.61328125, "disk_mb": 630.6538829803467}}}, {"name": "Phonon-2 (quint5)", "short": "Phonon-2 (quint5)", "runs": {"1": {"overall_wer": 5.97667638483965, "hard_wer": 12.832699619771862, "speed_x": 5.11428901190319, "short_lat_ms": 781.4468126744032, "peak_rss_mb": 1006.234375, "disk_mb": 169.4838285446167}, "4": {"overall_wer": 5.97667638483965, "hard_wer": 12.832699619771862, "speed_x": 15.934860217859637, "short_lat_ms": 254.51458990573883, "peak_rss_mb": 1007.8359375, "disk_mb": 169.4838285446167}}}, {"name": "Moonshine v2 Streaming Small", "short": "Moonshine v2 Streaming Small", "runs": {"1": {"overall_wer": 7.61661807580175, "hard_wer": 15.304182509505704, "speed_x": 6.054809275777472, "short_lat_ms": 618.6546310782433, "peak_rss_mb": 670.1796875, "disk_mb": 315.7816438674927}, "4": {"overall_wer": 7.61661807580175, "hard_wer": 15.304182509505704, "speed_x": 11.23189693719884, "short_lat_ms": 384.6189547330141, "peak_rss_mb": 671.63671875, "disk_mb": 315.7816438674927}}}, {"name": "Parakeet TDT-CTC 110M", "short": "Parakeet TDT-CTC 110M", "runs": {"1": {"overall_wer": 7.689504373177843, "hard_wer": 15.779467680608365, "speed_x": 19.500337022976368, "short_lat_ms": 203.3073566854, "peak_rss_mb": 716.7890625, "disk_mb": 436.94589042663574}, "4": {"overall_wer": 7.689504373177843, "hard_wer": 15.779467680608365, "speed_x": 43.61238844550883, "short_lat_ms": 90.887900441885, "peak_rss_mb": 717.05859375, "disk_mb": 436.94589042663574}}}, {"name": "Whisper small.en (Q5_1)", "short": "Whisper small.en (Q5_1)", "runs": {"1": {"overall_wer": 7.762390670553936, "hard_wer": 15.209125475285171, "speed_x": 0.28878455767545697, "short_lat_ms": 19350.890055298805, "peak_rss_mb": 566.16015625, "disk_mb": 181.29222965240479}, "4": {"overall_wer": 7.835276967930029, "hard_wer": 15.399239543726237, "speed_x": 1.07074963354571, "short_lat_ms": 5199.778938665986, "peak_rss_mb": 568.58984375, "disk_mb": 181.29222965240479}}}, {"name": "SenseVoice-Small (int8)", "short": "SenseVoice-Small", "runs": {"1": {"overall_wer": 8.16326530612245, "hard_wer": 15.304182509505704, "speed_x": 8.88185359017064, "short_lat_ms": 432.361738756299, "peak_rss_mb": 444.828125, "disk_mb": 228.45242977142334}, "4": {"overall_wer": 8.16326530612245, "hard_wer": 15.304182509505704, "speed_x": 20.424246213641393, "short_lat_ms": 190.67339599132538, "peak_rss_mb": 445.7421875, "disk_mb": 228.45242977142334}}}, {"name": "Whisper small.en (int8)", "short": "Whisper small.en", "runs": {"1": {"overall_wer": 9.548104956268222, "hard_wer": 19.486692015209126, "speed_x": 0.7819712091237775, "short_lat_ms": 6592.523161321878, "peak_rss_mb": 1233.66796875, "disk_mb": 463.5799388885498}, "4": {"overall_wer": 9.657434402332362, "hard_wer": 19.866920152091254, "speed_x": 1.7263407277136484, "short_lat_ms": 2713.752182200551, "peak_rss_mb": 1312.53515625, "disk_mb": 463.5799388885498}}}, {"name": "Whisper tiny.en (int8)", "short": "Whisper tiny.en", "runs": {"1": {"overall_wer": 12.572886297376092, "hard_wer": 22.813688212927758, "speed_x": 4.3109839409404795, "short_lat_ms": 870.9472194314003, "peak_rss_mb": 427.484375, "disk_mb": 74.47299385070801}, "4": {"overall_wer": 12.572886297376092, "hard_wer": 22.90874524714829, "speed_x": 6.590818049532786, "short_lat_ms": 536.1504144966602, "peak_rss_mb": 417.640625, "disk_mb": 74.47299385070801}}}, {"name": "Sherpa-ONNX Streaming Zipformer EN (int8)", "short": "Zipformer EN", "runs": {"1": {"overall_wer": 19.24198250728863, "hard_wer": 45.247148288973385, "speed_x": 10.409672090639303, "short_lat_ms": 372.9816786944866, "peak_rss_mb": 241.80859375, "disk_mb": 69.28899955749512}, "4": {"overall_wer": 19.096209912536445, "hard_wer": 44.866920152091254, "speed_x": 6.071253050591307, "short_lat_ms": 619.3863563239574, "peak_rss_mb": 242.453125, "disk_mb": 69.28899955749512}}}]</script>
+</main><script type="application/json" id="data">[{"name": "Parakeet TDT 0.6B v3 (int8)", "short": "Parakeet TDT 0.6B v3", "tiny": "Parakeet 0.6B v3", "runs": {"1": {"overall_wer": 5.065597667638484, "hard_wer": 10.551330798479087, "speed_x": 4.799988296631742, "short_lat_ms": 796.1594462394714, "peak_rss_mb": 1071.45703125, "disk_mb": 640.4947195053101}, "4": {"overall_wer": 5.065597667638484, "hard_wer": 10.551330798479087, "speed_x": 10.320022718413318, "short_lat_ms": 442.8104907274246, "peak_rss_mb": 1081.17578125, "disk_mb": 640.4947195053101}}}, {"name": "Parakeet TDT 0.6B v2 (int8)", "short": "Parakeet TDT 0.6B v2", "tiny": "Parakeet 0.6B v2", "runs": {"1": {"overall_wer": 5.357142857142857, "hard_wer": 11.50190114068441, "speed_x": 4.4563465303487355, "short_lat_ms": 853.8300823420286, "peak_rss_mb": 1064.9609375, "disk_mb": 630.6538829803467}, "4": {"overall_wer": 5.357142857142857, "hard_wer": 11.50190114068441, "speed_x": 8.542939331808501, "short_lat_ms": 514.6325565874577, "peak_rss_mb": 1065.61328125, "disk_mb": 630.6538829803467}}}, {"name": "Phonon-2 (quint5)", "short": "Phonon-2 (quint5)", "tiny": "Phonon-2", "runs": {"1": {"overall_wer": 5.97667638483965, "hard_wer": 12.832699619771862, "speed_x": 5.11428901190319, "short_lat_ms": 781.4468126744032, "peak_rss_mb": 1006.234375, "disk_mb": 169.4838285446167}, "4": {"overall_wer": 5.97667638483965, "hard_wer": 12.832699619771862, "speed_x": 15.934860217859637, "short_lat_ms": 254.51458990573883, "peak_rss_mb": 1007.8359375, "disk_mb": 169.4838285446167}}}, {"name": "Moonshine v2 Streaming Small", "short": "Moonshine v2 Streaming Small", "tiny": "Moonshine v2 Small", "runs": {"1": {"overall_wer": 7.61661807580175, "hard_wer": 15.304182509505704, "speed_x": 6.054809275777472, "short_lat_ms": 618.6546310782433, "peak_rss_mb": 670.1796875, "disk_mb": 315.7816438674927}, "4": {"overall_wer": 7.61661807580175, "hard_wer": 15.304182509505704, "speed_x": 11.23189693719884, "short_lat_ms": 384.6189547330141, "peak_rss_mb": 671.63671875, "disk_mb": 315.7816438674927}}}, {"name": "Parakeet TDT-CTC 110M", "short": "Parakeet TDT-CTC 110M", "tiny": "Parakeet 110M", "runs": {"1": {"overall_wer": 7.689504373177843, "hard_wer": 15.779467680608365, "speed_x": 19.500337022976368, "short_lat_ms": 203.3073566854, "peak_rss_mb": 716.7890625, "disk_mb": 436.94589042663574}, "4": {"overall_wer": 7.689504373177843, "hard_wer": 15.779467680608365, "speed_x": 43.61238844550883, "short_lat_ms": 90.887900441885, "peak_rss_mb": 717.05859375, "disk_mb": 436.94589042663574}}}, {"name": "Whisper small.en (Q5_1)", "short": "Whisper small.en (Q5_1)", "tiny": "Whisper small.en (Q5_1)", "runs": {"1": {"overall_wer": 7.762390670553936, "hard_wer": 15.209125475285171, "speed_x": 0.28878455767545697, "short_lat_ms": 19350.890055298805, "peak_rss_mb": 566.16015625, "disk_mb": 181.29222965240479}, "4": {"overall_wer": 7.835276967930029, "hard_wer": 15.399239543726237, "speed_x": 1.07074963354571, "short_lat_ms": 5199.778938665986, "peak_rss_mb": 568.58984375, "disk_mb": 181.29222965240479}}}, {"name": "SenseVoice-Small (int8)", "short": "SenseVoice-Small", "tiny": "SenseVoice-Small", "runs": {"1": {"overall_wer": 8.16326530612245, "hard_wer": 15.304182509505704, "speed_x": 8.88185359017064, "short_lat_ms": 432.361738756299, "peak_rss_mb": 444.828125, "disk_mb": 228.45242977142334}, "4": {"overall_wer": 8.16326530612245, "hard_wer": 15.304182509505704, "speed_x": 20.424246213641393, "short_lat_ms": 190.67339599132538, "peak_rss_mb": 445.7421875, "disk_mb": 228.45242977142334}}}, {"name": "Whisper small.en (int8)", "short": "Whisper small.en", "tiny": "Whisper small.en", "runs": {"1": {"overall_wer": 9.548104956268222, "hard_wer": 19.486692015209126, "speed_x": 0.7819712091237775, "short_lat_ms": 6592.523161321878, "peak_rss_mb": 1233.66796875, "disk_mb": 463.5799388885498}, "4": {"overall_wer": 9.657434402332362, "hard_wer": 19.866920152091254, "speed_x": 1.7263407277136484, "short_lat_ms": 2713.752182200551, "peak_rss_mb": 1312.53515625, "disk_mb": 463.5799388885498}}}, {"name": "Whisper tiny.en (int8)", "short": "Whisper tiny.en", "tiny": "Whisper tiny.en", "runs": {"1": {"overall_wer": 12.572886297376092, "hard_wer": 22.813688212927758, "speed_x": 4.3109839409404795, "short_lat_ms": 870.9472194314003, "peak_rss_mb": 427.484375, "disk_mb": 74.47299385070801}, "4": {"overall_wer": 12.572886297376092, "hard_wer": 22.90874524714829, "speed_x": 6.590818049532786, "short_lat_ms": 536.1504144966602, "peak_rss_mb": 417.640625, "disk_mb": 74.47299385070801}}}, {"name": "Sherpa-ONNX Streaming Zipformer EN (int8)", "short": "Zipformer EN", "tiny": "Zipformer EN", "runs": {"1": {"overall_wer": 19.24198250728863, "hard_wer": 45.247148288973385, "speed_x": 10.409672090639303, "short_lat_ms": 372.9816786944866, "peak_rss_mb": 241.80859375, "disk_mb": 69.28899955749512}, "4": {"overall_wer": 19.096209912536445, "hard_wer": 44.866920152091254, "speed_x": 6.071253050591307, "short_lat_ms": 619.3863563239574, "peak_rss_mb": 242.453125, "disk_mb": 69.28899955749512}}}]</script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -146,7 +148,7 @@ function chart(){
     return fx&&q.yv<=p.yv&&(sx||q.yv<p.yv);});}).sort(function(a,b){return a.xv-b.xv;});
   el(svg,"polyline",{points:front.map(function(p){return X(p.xv)+","+Y(p.yv);}).join(" "),"class":"front"});
   var used=pts.map(function(p){return [X(p.xv)-6,Y(p.yv)-6,X(p.xv)+6,Y(p.yv)+6];}),tip=$("#tip");
-  pts.slice().sort(function(a,b){return a.yv-b.yv;}).forEach(function(p){
+  pts.slice().sort(function(a,b){var fa=front.indexOf(a)>=0?0:1,fb=front.indexOf(b)>=0?0:1;return fa-fb||a.yv-b.yv;}).forEach(function(p){
     var on=front.indexOf(p)>=0,cx=X(p.xv),cy=Y(p.yv);
     var c=el(svg,"circle",{cx:cx,cy:cy,r:6,tabindex:0,"class":on?"on":"","aria-label":p.m.name});
     function show(){
@@ -161,12 +163,17 @@ function chart(){
     c.addEventListener("mouseenter",show);c.addEventListener("focus",show);c.addEventListener("click",show);
     c.addEventListener("mouseleave",hide);c.addEventListener("blur",hide);
     if(narrow&&!on){return;}
-    var label=el(svg,"text",{x:0,y:0,"class":"name"},p.m.short),w=label.getComputedTextLength(),h=12;
-    var tries=[[9,4],[-9-w,4],[-w/2,-10],[-w/2,19],[9,-7],[9,16],[-9-w,-7],[-9-w,16],[6-w,-16]];
+    var txt=narrow?(p.m.tiny||p.m.short):p.m.short;
+    var label=el(svg,"text",{x:0,y:0,"class":"name"},txt),w=label.getComputedTextLength(),h=12;
+    var tries=[[9,4],[-9-w,4],[-w/2,-10],[-w/2,19],[9,-8],[9,17],[-9-w,-8],[-9-w,17],[6-w,-16],[-w/2,-22],[-w/2,28],[9,-20],[-9-w,-20]];
     for(i=0;i<tries.length;i++){
-      var bx=cx+tries[i][0],by=cy+tries[i][1],bb=[bx,by-h+2,bx+w,by+2];
-      if(bx>=L&&bx+w<=W&&by<=H-B&&!used.some(function(u){return bb[0]<u[2]&&bb[2]>u[0]&&bb[1]<u[3]&&bb[3]>u[1];})){
+      var bx=Math.max(L,Math.min(cx+tries[i][0],W-R-w)),by=Math.max(T+h,Math.min(cy+tries[i][1],H-B-2)),bb=[bx,by-h+2,bx+w,by+2];
+      if(!used.some(function(u){return bb[0]<u[2]&&bb[2]>u[0]&&bb[1]<u[3]&&bb[3]>u[1];})){
         label.setAttribute("x",bx);label.setAttribute("y",by);used.push(bb);return;}
+    }
+    if(on){
+      var fx=Math.max(L,Math.min(cx-w/2,W-R-w)),fy=Math.max(T+h,Math.min(cy-12,H-B-2));
+      label.setAttribute("x",fx);label.setAttribute("y",fy);used.push([fx,fy-h+2,fx+w,fy+2]);return;
     }
     svg.removeChild(label);
   });
