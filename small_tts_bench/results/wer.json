@@ -1323,5 +1323,30 @@
     "wer": 0.0
    }
   }
+ },
+ "anahadv0": {
+  "wer": 0.0975609756097561,
+  "sentences": {
+   "short": {
+    "hyp": "Hi, I'm ready when you are.",
+    "wer": 0.0
+   },
+   "medium": {
+    "hyp": "The weather in Munich looks clear today, so it is a good afternoon for a long walk.",
+    "wer": 0.15
+   },
+   "long": {
+    "hyp": "Before we start the review, let me summarize the main points from yesterday's meeting. The team agreed to move the release by one week because the new speech model still needs more testing on slower devices. After that we will collect feedback from early users and decide which features stay in the final version.",
+    "wer": 0.0
+   },
+   "numbers": {
+    "hyp": "Your appointment is on March 14 at 3.45pm, and the total cost is $1,280.50, including 19 MSAT.",
+    "wer": 0.35
+   },
+   "question": {
+    "hyp": "Do you want me to book the table for 8 people or should I wait until you check we're friends?",
+    "wer": 0.09523809523809523
+   }
+  }
  }
 }

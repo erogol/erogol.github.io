@@ -581,5 +581,16 @@
    "question": 4.0842
   },
   "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "anahadv0": {
+  "utmos": 3.2221,
+  "sentences": {
+   "short": 3.0386,
+   "medium": 3.2224,
+   "long": 3.1893,
+   "numbers": 3.2702,
+   "question": 3.3902
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
  }
 }
