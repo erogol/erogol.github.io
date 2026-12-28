@@ -570,5 +570,16 @@
    "question": 4.5145
   },
   "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
+ },
+ "pingoenedge": {
+  "utmos": 4.2494,
+  "sentences": {
+   "short": 4.1256,
+   "medium": 4.3796,
+   "long": 4.3619,
+   "numbers": 4.2959,
+   "question": 4.0842
+  },
+  "predictor": "UTMOS22 strong (SpeechMOS v1.2.0 ed25eac, ckpt sha256 38aa51ab79e2)"
  }
 }
