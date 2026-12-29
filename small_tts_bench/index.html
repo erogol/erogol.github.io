@@ -4,7 +4,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FJWPNMDQTK');</script>
 <title>Small CPU TTS Benchmark — December 2026</title>
 <meta name="description" content="Measured speed, first-audio latency, memory, and intelligibility for 54 small CPU text-to-speech models, with 270 audio samples.">
-<meta property="og:title" content="Small CPU TTS Benchmark — December 2026"><meta property="og:description" content="Compare 54 CPU text-to-speech models. Hear 270 samples and inspect the measurements. nano-edge-tts-standalone v2.3 is the recommended streaming model."><meta property="og:type" content="website"><meta property="og:url" content="https://erogol.com/small_tts_bench/"><meta property="og:image" content="https://erogol.com/small_tts_bench/og-card.png?v=54"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://erogol.com/small_tts_bench/og-card.png?v=54"><meta name="twitter:title" content="Small CPU TTS Benchmark — December 2026"><meta name="twitter:description" content="Compare 54 CPU text-to-speech models. Hear 270 samples and inspect the measurements.">
+<meta property="og:title" content="Small CPU TTS Benchmark — December 2026"><meta property="og:description" content="Compare 54 CPU text-to-speech models. Hear 270 samples and inspect the measurements. nano-edge-tts-standalone v2.3 is the recommended streaming model."><meta property="og:type" content="website"><meta property="og:url" content="https://erogol.com/small_tts_bench/"><meta property="og:image" content="https://erogol.com/small_tts_bench/og-card.png?v=54-2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://erogol.com/small_tts_bench/og-card.png?v=54-2"><meta name="twitter:title" content="Small CPU TTS Benchmark — December 2026"><meta name="twitter:description" content="Compare 54 CPU text-to-speech models. Hear 270 samples and inspect the measurements.">
 <link rel="canonical" href="https://erogol.com/small_tts_bench/"><style>
 :root{color-scheme:light;--ink:#17222b;--muted:#44525c;--line:#e1e7ea;--paper:#fff;--wash:#f4f7f8;--green:#126044;--green-bg:#eaf5ee;--accent:#096b78}
 *{box-sizing:border-box}
@@ -97,6 +97,7 @@ footer p{margin:.3em 0}
 #chart .grid{stroke:var(--line)}
 #chart .front{fill:none;stroke:var(--green);stroke-width:1.5;stroke-dasharray:5 4}
 #chart circle{fill:#8a9aa5;fill-opacity:.82;cursor:pointer}#chart circle.on{fill:var(--green);fill-opacity:1}#chart circle.pick{stroke:var(--ink);stroke-width:2}
+#chart polygon.clip{fill:#8a9aa5;fill-opacity:.75;cursor:pointer}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:.8rem;white-space:nowrap;z-index:3}
 #tip[hidden]{display:none}
 .chart-note{margin:2px 0 18px;font-size:.85rem;color:var(--muted)}
@@ -188,26 +189,29 @@ function chart(){
   var pts=vis.map(function(m){return {m:m,xv:m[state.x],yv:m[state.y]};});
   var lx=pts.map(function(p){return Math.log10(p.xv);}),x0=Math.min.apply(null,lx)-.1,x1=Math.max.apply(null,lx)+.14;
   var yvAll=pts.map(function(p){return p.yv;});
-  var y0=isUtmos?Math.floor(Math.min.apply(null,yvAll)*2)/2:0;
-  var y1=isUtmos?Math.min(4.75,Math.ceil((Math.max.apply(null,yvAll)+.14)*10)/10):Math.ceil(Math.max(10,Math.max.apply(null,yvAll)*1.08)/5)*5;
+  var y0=isUtmos?3.5:0;
+  var y1=isUtmos?4.65:Math.ceil(Math.max(10,Math.max.apply(null,yvAll)*1.08)/2)*2;
+  var clipped=isUtmos?pts.filter(function(p){return p.yv<y0;}).length:0;
   function X(v){return L+(Math.log10(v)-x0)/(x1-x0)*(W-L-R);}
-  function Y(v){return T+(1-(v-y0)/(y1-y0))*(H-T-B);}
+  function Y(v){var c=Math.max(y0,Math.min(y1,v));return T+(1-(c-y0)/(y1-y0))*(H-T-B);}
   box.textContent="";
   var svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");
   var ylab=isUtmos?"UTMOS (higher is better)":"WER (lower is better)";
   var xlab=speed?"Speed, × real time (log, right is faster)":"First audio, ms (log, left is faster)";
   svg.setAttribute("aria-label",ylab+" against "+xlab);box.appendChild(svg);
-  var v,d,i,step=isUtmos?0.5:(y1>30?10:5);
-  for(v=y0;v<=y1+1e-9;v+=step){
-    var yy=Y(v);if(yy<T-1||yy>H-B+1){continue;}
+  var v,d,i;
+  var yTicks=isUtmos?[3.6,3.8,4.0,4.2,4.4,4.6]:[];
+  if(!isUtmos){var step=y1<=12?2:(y1>30?10:5);for(v=0;v<=y1+1e-9;v+=step){yTicks.push(v);}}
+  yTicks.forEach(function(tv){
+    var yy=Y(tv);if(yy<T-1||yy>H-B+1){return;}
     el(svg,"line",{x1:L,x2:W-R,y1:yy,y2:yy,"class":"grid"});
-    el(svg,"text",{x:L-6,y:yy+4,"text-anchor":"end"},isUtmos?v.toFixed(1):Math.round(v)+"%");
-  }
+    el(svg,"text",{x:L-6,y:yy+4,"text-anchor":"end"},isUtmos?tv.toFixed(1):Math.round(tv)+"%");
+  });
   for(d=-1;d<=4;d++){[1,2,5].forEach(function(k){var t=k*Math.pow(10,d),p=Math.log10(t);if(p<x0||p>x1){return;}
     el(svg,"line",{x1:X(t),x2:X(t),y1:T,y2:H-B,"class":"grid"});
     el(svg,"text",{x:X(t),y:H-B+15,"text-anchor":"middle"},fmtTick(t,speed));});}
   el(svg,"text",{x:(L+W-R)/2,y:H-6,"text-anchor":"middle"},xlab);
-  el(svg,"text",{x:L,y:13},ylab);
+  el(svg,"text",{x:L,y:13},ylab+(clipped?" · "+clipped+" below "+y0.toFixed(1)+" at bottom edge":""));
   var front=pts.filter(function(p){return !pts.some(function(q){
     var fx=speed?q.xv>=p.xv:q.xv<=p.xv,sx=speed?q.xv>p.xv:q.xv<p.xv;
     var fy=isUtmos?q.yv>=p.yv:q.yv<=p.yv,sy=isUtmos?q.yv>p.yv:q.yv<p.yv;
@@ -221,9 +225,11 @@ function chart(){
     return ra-rb;
   });
   ordered.forEach(function(p){
-    var on=front.indexOf(p)>=0,cx=X(p.xv),cy=Y(p.yv);
+    var on=front.indexOf(p)>=0,cx=X(p.xv),cy=Y(p.yv),isClip=isUtmos&&p.yv<y0;
     var cls=(on?"on":"")+(p.m.pick?(on?" pick":"pick"):"");
-    var c=el(svg,"circle",{cx:cx,cy:cy,r:on||p.m.pick?6:4.5,tabindex:0,"class":cls,"aria-label":p.m.name});
+    var c=isClip
+      ? el(svg,"polygon",{points:(cx-5)+","+(H-B-8)+" "+(cx+5)+","+(H-B-8)+" "+cx+","+(H-B),tabindex:0,"class":"clip","aria-label":p.m.name})
+      : el(svg,"circle",{cx:cx,cy:cy,r:on||p.m.pick?6:4.5,tabindex:0,"class":cls,"aria-label":p.m.name});
     function show(){
       tip.textContent="";
       var lines=[
